@@ -1,26 +1,28 @@
 ---
 categories:
 - Java Document Processing
-date: '2026-08-19'
-description: Tutoriál Java check file extension, který ukazuje, jak detekovat formát
-  souboru java, ověřit typ souboru java a zkontrolovat obsah souboru pomocí GroupDocs.Signature.
-  Obsahuje code snippets, troubleshooting tips a best practices.
+date: '2026-12-21'
+description: Naučte se, jak kontrolovat file extension java a validovat document formats
+  pomocí GroupDocs.Signature. Tento krok‑za‑krokem průvodce ukazuje detection, validation
+  a best‑practice tipy pro robustní Java file handling.
+images:
+- /java/advanced-options/groupdocs-signature-java-file-format-support/og-image.png
 keywords:
-- java check file extension
+- check file extension java
+- validate file type java
 - detect file format java
-- java verify file content
-- how to validate file type java
 - java file format validation
-lastmod: '2026-08-19'
+- java document processing
+lastmod: '2026-12-21'
 linktitle: Průvodce detekcí formátu souboru Java
-og_description: Tutoriál Java check file extension ukazuje, jak detekovat formát souboru
-  java, ověřit typ souboru java a zkontrolovat obsah souboru s GroupDocs.Signature.
-  Naučte se best practices a získejte ready-to-use code.
+og_description: Check file extension java s GroupDocs.Signature. Objevte, jak detect,
+  validate a zabezpečit document types v Java—kompletní code, pitfalls a performance
+  tipy.
 og_image_alt: Guide to detecting and validating file formats in Java using GroupDocs.Signature
-og_title: Java kontrola přípony souboru – detekce a ověření typů dokumentů
+og_title: Kontrola přípony souboru java – detect and validate document types
 schemas:
 - author: GroupDocs
-  dateModified: '2026-08-19'
+  dateModified: '2026-12-21'
   description: Learn how to check file extension java and validate document formats
     using GroupDocs.Signature. Complete guide with code examples, troubleshooting
     tips, and best practices for document type checking.
@@ -57,59 +59,62 @@ tags:
 - document-management
 - format-detection
 - java check file extension
-title: Java kontrola přípony souboru – detekce a ověření typů dokumentů
+title: Kontrola přípony souboru java – detect and validate document types
 type: docs
 url: /cs/java/advanced-options/groupdocs-signature-java-file-format-support/
 weight: 1
 ---
 
-# java kontrola přípony souboru – detekce a ověření typů dokumentů
+# Kontrola přípony souboru java – detekce a ověření typů dokumentů
 
-Jedním z nejčastějších úkolů je **java check file extension** před zpracováním dokumentu.  
+Jedním z nejčastějších úkolů je **kontrola přípony souboru java** před zpracováním dokumentu.  
 
-Už jste někdy nahráli soubor, jen aby se vaše aplikace zhroutila, protože nebyl ve očekávaném formátu? Nejste v tom sami. Detekce a ověřování formátů souborů v Javě je zásadní pro tvorbu robustních aplikací pro zpracování dokumentů—ale je obtížnější než kontrola přípon souborů (které lze snadno podvrhnout nebo jsou nesprávné).
+Už jste někdy nahráli soubor a vaše aplikace spadla, protože nebyl ve očekávaném formátu? Nejste v tom sami. Detekce a ověřování formátů souborů v Javě je klíčové pro tvorbu robustních aplikací pro zpracování dokumentů – ale je to složitější než pouhá kontrola přípony (která může být snadno podvržena nebo nesprávná).
 
-V tomto průvodci se naučíte, jak spolehlivě detekovat formáty souborů v Javě pomocí GroupDocs.Signature, výkonné knihovny, která jde dál než jednoduchá kontrola přípon. Ať už budujete systém pro správu dokumentů, ověřujete nahrávání uživateli, nebo integrujete s cloudovými úložišti, objevíte praktické techniky pro sebejisté zpracování různých typů dokumentů.
+V tomto průvodci se naučíte, jak spolehlivě detekovat formáty souborů v Javě pomocí GroupDocs.Signature, výkonné knihovny, která jde dál než jednoduchá kontrola přípony. Ať už budujete systém pro správu dokumentů, ověřujete nahrávání uživateli, nebo integrujete s cloudovými úložišti, objevíte praktické techniky, jak si jistě poradit s různorodými typy dokumentů.
 
 **Co se naučíte:**
-- Jak programově získat podporované formáty souborů v Javě
-- Kdy použít detekci založenou na knihovně versus vestavěné přístupy Javy
-- Běžné úskalí při ověřování typů souborů (a jak se jim vyhnout)
-- Reálné scénáře integrace a tipy na optimalizaci výkonu
-- Strategie řešení problémů s detekcí formátů
+- Jak programově získat podporované formáty souborů v Javě  
+- Kdy použít detekci založenou na knihovně versus vestavěné přístupy Javy  
+- Časté úskalí při ověřování typů souborů (a jak se jim vyhnout)  
+- Reálné scénáře integrace a tipy na optimalizaci výkonu  
+- Strategie řešení problémů s detekcí formátů  
 
-Na konci budete mít funkční implementaci, kterou můžete okamžitě vložit do svých Java aplikací. Pojďme začít tím, že se ujistíme, že máte vše potřebné.
+Na konci budete mít funkční implementaci, kterou můžete okamžitě vložit do svých Java aplikací. Pojďme začít tím, že si ověříme, že máte vše potřebné.
 
 ## Rychlé odpovědi
-- **Jaký je nejrychlejší způsob, jak java check file extension?** Použijte `Signature.getSupportedFileTypes()` k získání úplného seznamu a porovnejte příponu souboru s tímto seznamem.
-- **Potřebuji licenci k použití GroupDocs.Signature?** Bezplatná zkušební verze funguje pro vývoj; trvalá licence odstraňuje všechna omezení hodnocení.
-- **Mohu ověřovat nahrané soubory bez načtení celého souboru?** Ano — GroupDocs.Signature kontroluje hlavičku souboru, což je mnohem levnější než načítání celého dokumentu.
-- **Kolik formátů GroupDocs.Signature podporuje?** Více než 50 vstupních a výstupních formátů, včetně PDF, DOCX, XLSX, PPTX, JPG, PNG a mnoha dalších.
-- **Je nutné kešovat seznam formátů?** Kešování eliminuje opakované reflexní zatížení a zvyšuje propustnost pro služby s vysokým objemem.
+- **Jaký je nejrychlejší způsob, jak zkontrolovat příponu souboru java?** Použijte `Signature.getSupportedFileTypes()` k získání úplného seznamu a porovnejte příponu souboru s ním.  
+- **Potřebuji licenci pro použití GroupDocs.Signature?** Bezplatná zkušební verze funguje pro vývoj; trvalá licence odstraňuje všechna omezení hodnocení.  
+- **Mohu ověřovat nahrané soubory, aniž bych četl celý soubor?** Ano – GroupDocs.Signature kontroluje hlavičku souboru, což je mnohem levnější než načítání celého dokumentu.  
+- **Kolik formátů GroupDocs.Signature podporuje?** Více než 50 vstupních a výstupních formátů, včetně PDF, DOCX, XLSX, PPTX, JPG, PNG a mnoha dalších.  
+- **Je nutné kešovat seznam formátů?** Kešování eliminuje opakované náklady na reflexi a zvyšuje propustnost pro služby s vysokým objemem.
 
-## Co je java check file extension?
-`java check file extension` označuje proces potvrzení skutečného typu souboru kontrolou jeho hlavičky a metadat místo spoléhaní se pouze na příponu názvu souboru. To zajišťuje, že škodlivě přejmenované soubory jsou zachyceny včas, zabraňuje bezpečnostním incidentům způsobeným podvrženými příponami a garantuje, že aplikace zpracovává pouze podporované typy dokumentů.
+## Co je kontrola přípony souboru java?
+**Kontrola přípony souboru java** znamená ověření skutečného typu souboru analýzou jeho binární hlavičky a metadat místo spoléhaní se jen na příponu názvu souboru. Tento přístup zabraňuje tomu, aby se škodlivě přejmenované soubory dostaly skrz, chrání váš systém před bezpečnostními riziky a zajišťuje, že do zpracovatelského řetězce vstoupí jen podporované typy dokumentů.
+
+## Proč použít GroupDocs.Signature pro detekci formátů?
+GroupDocs.Signature podporuje **více než 50** vstupních a výstupních formátů – včetně PDF, DOCX, XLSX, PPTX, PNG a JPG – a dokáže zpracovávat dokumenty o stovkách stránek, aniž by načítala celý soubor do paměti. Jeho detekce založená na obsahu ověřuje skutečnou strukturu souboru a eliminuje falešně pozitivní výsledky, které přináší čistě kontrola přípony.
 
 ## Předpoklady
 
-Před tím, než se ponoříte do detekce formátu souboru, ujistěte se, že máte připravené následující:
+Než se ponoříte do detekce formátů souborů, ujistěte se, že máte připravené následující nezbytnosti:
 
 ### Požadované knihovny a verze
-- **GroupDocs.Signature Library**: verze 23.12 nebo novější (použijeme nejnovější stabilní vydání)
-- **Java Development Kit**: JDK 1.8 nebo vyšší (JDK 11+ se doporučuje pro lepší výkon)
-- **Build tool**: Maven 3.x nebo Gradle 6.x pro správu závislostí
+- **GroupDocs.Signature Library**: Verze 23.12 nebo novější (použijeme nejnovější stabilní vydání)  
+- **Java Development Kit**: JDK 1.8 nebo vyšší (JDK 11+ se doporučuje pro lepší výkon)  
+- **Nástroj pro sestavení**: Maven 3.x nebo Gradle 6.x pro správu závislostí  
 
 ### Požadavky na nastavení prostředí
 Měli byste být obeznámeni s:
-- Základními koncepty programování v Javě (třídy, smyčky, importy)
-- Používáním Maven nebo Gradle pro správu závislostí
-- Spouštěním Java aplikací z IDE nebo z příkazové řádky
+- Základními koncepty programování v Javě (třídy, smyčky, importy)  
+- Používáním Maven nebo Gradle pro správu závislostí  
+- Spouštěním Java aplikací z IDE nebo z příkazové řádky  
 
-**Rychlá rada:** Pokud pracujete s velkými dokumenty nebo plánujete zpracovávat soubory souběžně, přidělte JVM dostatek heap paměti (optimalizaci probereme později).
+**Rychlá rada:** Pokud pracujete s velkými dokumenty nebo plánujete zpracovávat soubory souběžně, přidělte JVM dostatek heap paměti (optimalizaci pokryjeme později).
 
 ## Nastavení GroupDocs.Signature pro Java
 
-Získání GroupDocs.Signature do vašeho projektu je jednoduché — vyberte si preferovaný nástroj pro sestavení a pokračujte podle návodu.
+Získání GroupDocs.Signature do vašeho projektu je jednoduché – vyberte preferovaný nástroj pro sestavení a pokračujte podle návodu.
 
 ### Použití Maven
 
@@ -133,27 +138,26 @@ Vložte tento řádek do souboru `build.gradle`:
 implementation 'com.groupdocs:groupdocs-signature:23.12'
 ```
 
-Poté synchronizujte projekt Gradle nebo spusťte `gradle build`.
+Pak synchronizujte projekt Gradle nebo spusťte `gradle build`.
 
 ### Alternativa přímého stažení
 
-Nevyužíváte nástroj pro sestavení? Můžete si JAR stáhnout přímo z [GroupDocs.Signature for Java releases](https://releases.groupdocs.com/signature/java/) a ručně jej přidat do classpathu. (I když Maven nebo Gradle vám ušetří spoustu starostí v budoucnu.)
+Nevyužíváte nástroj pro sestavení? Můžete si stáhnout JAR přímo z [GroupDocs.Signature for Java releases](https://releases.groupdocs.com/signature/java/) a ručně jej přidat do classpath. (Ačkoliv Maven nebo Gradle vám ušetří budoucí problémy.)
 
 ### Kroky pro získání licence
 
 GroupDocs.Signature nabízí flexibilní licenční možnosti:
 
-- **Free trial**: Ideální pro testování — začněte okamžitě bez nutnosti zadání kreditní karty ([no credit card required](https://releases.groupdocs.com/signature/java/))
-- **Temporary license**: Potřebujete více času na vyhodnocení? Požádejte o 30‑denní dočasnou licenci s neomezeným přístupem
-- **Purchase**: Jakmile jste připraveni na produkci, pořiďte si trvalou licenci na [GroupDocs Purchase Page](https://purchase.groupdocs.com/buy)
+- **Bezplatná zkušební verze**: Ideální pro testování – začnete okamžitě bez nutnosti kreditní karty ([odkaz](https://releases.groupdocs.com/signature/java/))  
+- **Dočasná licence**: Potřebujete více času na vyhodnocení? Požádejte o 30‑denní dočasnou licenci pro neomezený přístup  
+- **Koupě**: Jakmile jste připraveni na produkci, pořiďte si trvalou licenci na [GroupDocs Purchase Page](https://purchase.groupdocs.com/buy)  
 
-**Pro tip:** Začněte s bezplatnou zkušební verzí, abyste prozkoumali všechny funkce. Dočasná licence odstraňuje vodoznaky a omezení, pokud potřebujete prodloužené hodnocení.
+**Profesionální tip:** Začněte s bezplatnou zkušební verzí, abyste prozkoumali všechny funkce. Dočasná licence odstraňuje vodoznaky a omezení, pokud potřebujete prodloužené testování.
 
 ## Co je třída Signature?
+Třída `Signature` je hlavní vstupní bod knihovny GroupDocs.Signature. Reprezentuje jeden dokument a nabízí metody pro načtení souboru, detekci jeho formátu a aplikaci nebo ověření podpisů. Tím, že zapouzdřuje veškerou základní funkcionalitu, usnadňuje práci s jakýmkoli podporovaným typem souboru prostřednictvím jednotného API.
 
-`Signature` je hlavní vstupní bod pro všechny operace v GroupDocs.Signature. Zajišťuje načítání dokumentů, správu formátů a zpracování podpisů. Třída poskytuje metody pro otevírání dokumentů, získávání podporovaných formátů a aplikaci či ověřování podpisů napříč mnoha typy souborů.
-
-Zde je ukázka, jak inicializovat GroupDocs.Signature ve vaší Java aplikaci:
+Inicializujete GroupDocs.Signature ve své Java aplikaci takto:
 
 ```java
 import com.groupdocs.signature.Signature;
@@ -162,31 +166,29 @@ import com.groupdocs.signature.Signature;
 Signature signature = new Signature("sample.pdf");
 ```
 
-Tím vytvoříte objekt signature pro zadaný dokument. Tento vzor použijete při práci se skutečnými dokumenty, ale pro získání podporovaných formátů konkrétní soubor nepotřebujete (ukážeme to v další sekci).
+## Praktický návod
 
-## Průvodce implementací
-
-Zde se dostáváme k praktické části. Vytvoříme jednoduchý nástroj, který získá všechny podporované formáty souborů — jakýsi „kontrolor kompatibility“ pro vaši pipeline zpracování dokumentů.
+Zde se dostáváme k praktické části. Vytvoříme jednoduchý nástroj, který získá všechny podporované formáty souborů – jakýsi „kontrolor kompatibility“ pro váš zpracovatelský řetězec.
 
 ### Proč je to důležité
 
-Než začnete implementovat funkce zpracování dokumentů, musíte vědět, jaké typy souborů vaše knihovna podporuje. Tato implementace vám poskytne dynamické informace, což znamená:
-- Žádné pevně zakódované seznamy přípon, které se zastarávají
-- Snadná validace uživatelských nahrávek proti podporovaným formátům
-- Rychlý odkaz pro tvorbu filtrů typů souborů ve vašem UI
+Než začnete implementovat funkce zpracování dokumentů, musíte vědět, jaké typy souborů vaše knihovna podporuje. Tato implementace vám poskytne informace dynamicky, což znamená:
+- Žádné pevně zakódované seznamy přípon, které se rychle zastarávají  
+- Snadné ověřování nahrávek uživatelů vůči podporovaným formátům  
+- Rychlý odkaz pro tvorbu filtrů typů souborů ve vašem UI  
 
-### Krok za krokem implementace
+### Krok‑za‑krokem implementace
 
-**1. Import necessary classes**
+**1. Importujte potřebné třídy**
 
-`FileType` je vstupní brána k detekci formátů — obsahuje veškerá metadata o podporovaných typech dokumentů. Metoda `Signature.getSupportedFileTypes()` vrací kolekci objektů `FileType`, které představují každý formát, který knihovna zvládne.
+`FileType` je vstupní brána k detekci formátů – obsahuje veškerá metadata o podporovaných typech dokumentů. Metoda `Signature.getSupportedFileTypes()` vrací kolekci objektů `FileType`, které představují každý formát, který knihovna dokáže zpracovat.
 
 ```java
 import com.groupdocs.signature.domain.documentpreview.FileType;
 import java.util.List;
 ```
 
-**2. Create the retrieval class**
+**2. Vytvořte třídu pro získání seznamu**
 
 Zde je kompletní implementace:
 
@@ -204,14 +206,14 @@ public class GetSupportedFileFormats {
 }
 ```
 
-**Co se zde děje:**  
+**Co se děje:**  
 - `Signature.getSupportedFileTypes()` dotazuje interní registr knihovny a vrací úplný seznam podporovaných formátů jako objekty `FileType`.  
 - Smyčka prochází každý formát a vypisuje jeho příponu (např. `.pdf`, `.docx`, `.xlsx`).  
 - Každý objekt `FileType` také obsahuje další metadata, ke kterým můžete přistupovat (prozkoumáme níže).
 
-### Nad rámec základních přípon
+### Více než jen základní přípony
 
-Objekt `FileType` vám poskytuje více než jen přípony. Zde je další informace, které můžete získat:
+Objekt `FileType` poskytuje více než jen přípony. Můžete získat i další informace:
 
 ```java
 for (FileType fileType : supportedFileTypes) {
@@ -221,57 +223,60 @@ for (FileType fileType : supportedFileTypes) {
 }
 ```
 
-### Jak java check file extension?
+To je užitečné, když potřebujete zobrazit uživatelsky přívětivé názvy formátů nebo seskupit formáty podle typu (dokumenty vs. tabulky vs. obrázky).
 
-Načtěte název souboru, extrahujte jeho příponu a porovnejte ji s kešovaným seznamem vráceným metodou `Signature.getSupportedFileTypes()`. Tento dvoustupňový přístup zajišťuje, že kontrolujete aktuální katalog místo pevně zakódovaného pole. Navíc zabraňuje podvrženým příponám, protože GroupDocs.Signature validuje hlavičku souboru před dalším zpracováním, čímž zajišťuje, že obsah skutečně odpovídá deklarovanému typu.
+## Jak v Javě zkontrolovat příponu souboru?
+
+Načtěte název souboru, vyextrahujte jeho příponu a porovnejte ji s kešovaným seznamem vráceným metodou `Signature.getSupportedFileTypes()`. Tento dvoustupňový přístup zajišťuje, že kontrolujete aktuální katalog místo pevně zakódovaného pole. Navíc zabraňuje podvrženým příponám, protože GroupDocs.Signature ověřuje hlavičku souboru před dalším zpracováním, čímž zajišťuje, že obsah skutečně odpovídá deklarovanému typu.
 
 ## Co je GroupDocs.Signature?
-GroupDocs.Signature je Java knihovna, která umožňuje vývojářům přidávat, ověřovat a spravovat digitální podpisy napříč více než 50 formáty dokumentů. Poskytuje jednotné API pro PDF, Office, obrázky a mnoho dalších typů, zvládá složité scénáře validace, jako jsou šifrované soubory, dokumenty chráněné heslem a vícestránkové podpisy. Knihovna také nabízí detekci formátu založenou na obsahu, což pomáhá předcházet zpracování škodlivě přejmenovaných souborů.
+GroupDocs.Signature je Java knihovna, která umožňuje vývojářům přidávat, ověřovat a spravovat digitální podpisy napříč více než 50 formáty dokumentů. Poskytuje jednotné API pro PDF, Office, obrázky a mnoho dalších typů, řeší složité scénáře validace, jako jsou šifrované soubory, dokumenty chráněné heslem a vícestránkové podpisy. Knihovna také nabízí detekci formátu založenou na obsahu, což pomáhá předcházet zpracování škodlivě přejmenovaných souborů.
 
 ## Proč použít detekci založenou na knihovně místo vestavěných metod Javy?
-Detekce založená na knihovně kontroluje skutečnou hlavičku souboru a jeho vnitřní strukturu, čímž zajišťuje, že obsah odpovídá deklarovanému formátu. Vestavěné metody jako `Files.probeContentType` nebo jednoduché kontroly přípony lze snadno oklamat přejmenováním škodlivých spustitelných souborů na `.pdf`. GroupDocs.Signature eliminuje toto riziko prováděním hluboké analýzy obsahu před jakýmkoli dalším zpracováním, čímž poskytuje vyšší bezpečnostní záruku pro vaši aplikaci.
 
-## Kdy bych měl kešovat podporované formáty souborů?
-Kešujte seznam formátů při startu aplikace nebo při první potřebě a používejte tuto neměnnou kolekci po celou dobu běhu JVM. Kešování je zvláště výhodné v webových službách s vysokým provozem, kde by každé volání jinak spouštělo reflexní inicializaci knihovny, což přidává milisekundy latence na každý požadavek. Uložením seznamu jednou snížíte zátěž CPU a zlepšíte celkovou odezvu.
+Detekce založená na knihovně kontroluje skutečnou hlavičku souboru a jeho vnitřní strukturu, čímž zajišťuje, že obsah odpovídá deklarovanému formátu. Vestavěné metody jako `Files.probeContentType` nebo jednoduché kontroly přípony lze oklamat přejmenováním škodlivých spustitelných souborů na `.pdf`. GroupDocs.Signature eliminuje toto riziko prováděním hluboké analýzy obsahu před jakýmkoli dalším zpracováním, čímž poskytuje vyšší bezpečnostní záruku pro vaši aplikaci.
+
+## Kdy by měla být kešována podpora formátů?
+
+Kešujte seznam formátů při startu aplikace nebo při první potřebě a používejte neměnnou kolekci po celou dobu běhu JVM. Kešování je zvláště výhodné u webových služeb s vysokým objemem, kde by každé volání jinak spouštělo reflexní inicializaci knihovny, což přidává milisekundy latence na každý požadavek. Uložením seznamu jednou snížíte zátěž CPU a zlepšíte celkovou odezvu.
 
 ## Jak zacházet s nepodporovanými formáty souborů v Javě?
-Detekujte nepodporovaný formát co nejdříve, zaznamenejte pokus pro auditní účely a vraťte uživateli jasnou chybovou zprávu, která uvádí povolené přípony. Tento přístup zlepšuje uživatelskou zkušenost a snižuje zbytečné zatížení backendu, zatímco poskytuje bezpečnostním týmům přehled o možných pokusech o zneužití.
 
-## Kdy použít tento přístup
+Detekujte nepodporovaný formát co nejdříve, zaznamenejte pokus pro audit a vraťte uživateli jasnou chybovou zprávu, která uvádí povolené přípony. Tento přístup zlepšuje uživatelský zážitek a snižuje zbytečné zatížení backendu, zatímco poskytuje bezpečnostním týmům přehled o možných pokusech o zneužití.
 
-### Ideální případy použití
+## Ideální scénáře použití
 
-**1. Building document upload validators**  
-Když uživatelé nahrávají soubory do vaší aplikace, chcete validovat formáty na serveru (nikdy nespoléhejte jen na klientskou validaci). Tento přístup vám umožní zkontrolovat soubor vůči kompletnímu seznamu podporovaných formátů před dalším zpracováním.
+**1. Validátory nahrávání dokumentů**  
+Když uživatelé nahrávají soubory do vaší aplikace, chcete validovat formáty na serveru (nikdy nedůvěřujte pouze klientské validaci). Tento přístup vám umožní zkontrolovat soubory proti kompletnímu seznamu podporovaných formátů před jejich zpracováním.
 
-**2. Creating dynamic file‑type filters**  
-Budujete výběr souborů nebo komponentu pro nahrávání? Generujte seznam povolených formátů dynamicky místo udržování statického pole, které může být neaktuální vůči schopnostem knihovny.
+**2. Dynamické filtry typů souborů**  
+Budujete výběr souborů nebo rozhraní pro nahrávání? Generujte seznam povolených formátů dynamicky místo statického pole, které by se mohlo rozcházet s možnostmi knihovny.
 
-**3. Multi‑format document processing pipelines**  
-Pokud zpracováváte dokumenty z různých zdrojů (e‑mailové přílohy, cloudové úložiště, uživatelské nahrávky), potřebujete spolehlivou detekci formátu, aby soubory byly směrovány ke správným zpracovatelům.
+**3. Zpracování dokumentů v různých formátech**  
+Pokud zpracováváte dokumenty z různých zdrojů (přílohy e‑mailů, cloudové úložiště, nahrávky uživatelů), potřebujete spolehlivou detekci formátu, aby soubory byly nasměrovány ke správným handlerům.
 
-**4. Integration with cloud storage services**  
-Při synchronizaci s AWS S3, Google Drive nebo Azure Blob Storage validujte kompatibilitu dokumentu před stažením a zpracováním — šetříte šířku pásma i výpočetní čas.
+**4. Integrace s cloudovými úložišti**  
+Při synchronizaci s AWS S3, Google Drive nebo Azure Blob Storage validujte kompatibilitu dokumentů před stažením a zpracováním – šetříte šířku pásma i čas zpracování.
 
-### Kdy může být vestavěná Java dostatečná
+## Kdy může stačit vestavěná metoda Javy
 
 Pro jednodušší scénáře mohou stačit vestavěné přístupy Javy:
-- **File extension checking only**: `file.getName().endsWith(".pdf")`
-- **MIME type detection**: `Files.probeContentType(path)`
-- **Basic validation**: Když máte kontrolu nad zdrojem nahrávání a důvěřujete příponám souborů
+- **Pouze kontrola přípony**: `file.getName().endsWith(".pdf")`  
+- **Detekce MIME typu**: `Files.probeContentType(path)`  
+- **Základní validace**: Když kontrolujete zdroj nahrávání a důvěřujete příponám  
 
 **Důležitá poznámka:** Vestavěné metody lze oklamat. Soubor přejmenovaný z `malicious.exe` na `document.pdf` projde kontrolou přípony, ale selže při řádné validaci. GroupDocs.Signature provádí hlubší inspekci.
 
-## Běžné problémy a řešení
+## Časté problémy a řešení
 
 ### Problém 1: Vrácený seznam je prázdný nebo null
 
-**Symptom:** `Signature.getSupportedFileTypes()` vrací prázdný seznam nebo null.
+**Příznak:** `Signature.getSupportedFileTypes()` vrací prázdný seznam nebo null.  
 
 **Příčiny a řešení:**  
-- **Library not properly initialised** – ověřte, že je Maven/Gradle závislost správně přidána a synchronizována.  
-- **Version compatibility** – ujistěte se, že používáte verzi 23.12 nebo novější (starší verze mohou mít odlišné API).  
-- **Classpath issues** – pokud používáte ručně stažené JAR soubory, potvrďte, že jsou správně zahrnuty do classpathu.
+- **Knihovna není správně inicializována** – ověřte, že je Maven/Gradle závislost správně přidána a synchronizována.  
+- **Nekompatibilní verze** – ujistěte se, že používáte verzi 23.12 nebo novější (starší verze mohou mít odlišná API).  
+- **Problémy s classpath** – pokud používáte ručně stažené JAR soubory, potvrďte, že jsou správně přidány do classpath.  
 
 **Rychlá oprava:**
 
@@ -285,12 +290,12 @@ if (formats == null || formats.isEmpty()) {
 
 ### Problém 2: Chybí očekávaný formát
 
-**Symptom:** Formát, který očekáváte, není v seznamu podporovaných.
+**Příznak:** Formát, který očekáváte, není v seznamu podporovaných.  
 
 **Možné důvody:**  
-- Používáte specializovaný formát, který vyžaduje další pluginy (některé CAD nebo medicínské obrazové formáty potřebují samostatné moduly).  
-- Formát byl přidán v novější verzi – zkontrolujte poznámky k vydání.  
-- Formát je podporován pro čtení, ale ne pro operace podpisu (GroupDocs.Signature primárně přidává podpisy; ne všechny operace podporují všechny formáty stejně).
+- Používáte specializovaný formát, který vyžaduje další pluginy (některé CAD nebo medicínské formáty potřebují samostatné moduly).  
+- Formát byl přidán v novější verzi – zkontrolujte poznámky k vydání.  
+- Formát je podporován pro čtení, ale ne pro operace s podpisy (GroupDocs.Signature je primárně pro přidávání podpisů; ne všechny operace podporují všechny formáty stejně).  
 
 **Postup ladění:**
 
@@ -301,9 +306,9 @@ boolean hasPDF = supportedFileTypes.stream()
 System.out.println("PDF supported: " + hasPDF);
 ```
 
-### Problém 3: Pokles výkonu při velkých seznamech formátů
+### Problém 3: Pokles výkonu při velkém seznamu formátů
 
-**Symptom:** Opakované volání `Signature.getSupportedFileTypes()` zpomaluje aplikaci.
+**Příznak:** Opakované volání `Signature.getSupportedFileTypes()` zpomaluje aplikaci.  
 
 **Řešení:** Kešujte výsledek! Tento seznam se během běhu nemění:
 
@@ -322,12 +327,12 @@ public class FormatCache {
 
 ### Problém 4: Omezení související s licencí
 
-**Symptom:** Zobrazují se varování o hodnocení nebo omezená podpora formátů.
+**Příznak:** Zobrazují se varování o hodnocení nebo omezená podpora formátů.  
 
 **Řešení:**  
 - Aplikujte licenci před voláním jakýchkoli metod GroupDocs.  
 - Ověřte, že cesta k souboru licence je správná.  
-- Zkontrolujte datum expirace, pokud používáte časově omezenou licenci.
+- Zkontrolujte datum expirace licence, pokud používáte časově omezenou licenci.  
 
 ```java
 try {
@@ -338,11 +343,11 @@ try {
 }
 ```
 
-## Nejlepší postupy pro detekci formátu souboru
+## Nejlepší postupy pro detekci formátů souborů
 
-### 1. Ověřujte brzy, selhání rychle
+### 1. Validujte co nejdříve, selhání okamžitě
 
-Zkontrolujte formáty co nejdříve ve vaší pipeline:
+Zkontrolujte formáty souborů co nejdříve ve vašem zpracovatelském řetězci:
 
 ```java
 public boolean validateFileFormat(String filePath) {
@@ -376,9 +381,9 @@ public String getSupportedFormatsMessage() {
 }
 ```
 
-### 3. Nespoléhejte se jen na přípony souborů
+### 3. Nespoléhejte se jen na přípony
 
-Soubor přejmenovaný z `.exe` na `.pdf` bude mít příponu `.pdf`, ale nebude validní PDF. GroupDocs.Signature ověřuje skutečný obsah, ne jen přípony — ale i tak kombinujte přístupy:
+Soubor přejmenovaný z `.exe` na `.pdf` bude mít příponu `.pdf`, ale nebude validní PDF. GroupDocs.Signature ověřuje skutečný obsah, ne jen přípony – ale stále je vhodné kombinovat oba přístupy:
 
 ```java
 // First check extension (fast)
@@ -395,7 +400,7 @@ try (Signature signature = new Signature(file)) {
 }
 ```
 
-### 4. Zpracovávejte výjimky elegantně
+### 4. Ošetřujte výjimky elegantně
 
 Validace souborů může selhat z mnoha důvodů mimo nepodporované formáty:
 
@@ -414,12 +419,12 @@ public ValidationResult validateDocument(String path) {
 }
 ```
 
-### 5. Sledujte změny podpory formátů
+### 5. Sledujte změny v podpoře formátů
 
 Při aktualizaci knihovny GroupDocs.Signature kontrolujte poznámky k vydání ohledně:
 - Nových podporovaných formátů  
-- Ukončené podpory některých formátů  
-- Změn chování při detekci formátů  
+- Ukončené podpory formátů  
+- Změn v chování detekce formátů  
 
 Zvažte přidání unit testů, které ověří, že očekávané formáty jsou podporovány:
 
@@ -440,11 +445,11 @@ public void testEssentialFormatsSupported() {
 
 ## Úvahy o výkonu
 
-Optimalizace detekce formátu souboru může vypadat jako drobnost, ale má význam při zpracování tisíců dokumentů nebo při souběžných nahrávkách.
+Optimalizace detekce formátu může vypadat jako drobnost, ale má význam při zpracování tisíců dokumentů nebo souběžných nahráváních.
 
 ### Správa paměti
 
-**Kešovací strategie:** Jak již bylo zmíněno, kešujte seznam podporovaných formátů:
+**Strategie kešování:** Jak již bylo zmíněno, kešujte seznam podporovaných formátů:
 
 ```java
 // Good: Load once, reuse many times
@@ -458,14 +463,14 @@ public boolean isSupported(String ext) {
 }
 ```
 
-**Proč je to důležité:** Načtení seznamu formátů zahrnuje reflexi a interní inicializaci knihovny. Provedení jednou šetří cykly CPU a alokace paměti.
+**Proč to má smysl:** Načtení seznamu zahrnuje reflexi a interní inicializaci knihovny. Provedení jednou šetří CPU cykly a alokace paměti.
 
 ### Pokyny pro využití zdrojů
 
 **Pro scénáře s vysokým objemem:**  
-- Používejte thread‑safe keš pro seznamy formátů (příklad výše je thread‑safe, protože je neměnný).  
-- Zvažte lazy inicializaci, pokud vaše aplikace nevyžaduje detekci formátů ve všech částech.  
-- Při zpracování dokumentů uzavírejte objekty `Signature` okamžitě po dokončení, aby se uvolnily zdroje.
+- Používejte thread‑safe keš pro seznamy formátů (ukázkový příklad je thread‑safe, protože je neměnný).  
+- Zvažte lazy inicializaci, pokud aplikace nevyžaduje detekci formátů ve všech částech.  
+- Při zpracování dokumentů uzavírejte objekty `Signature` okamžitě, aby se uvolnily zdroje.  
 
 ```java
 try (Signature signature = new Signature(filePath)) {
@@ -475,7 +480,7 @@ try (Signature signature = new Signature(filePath)) {
 
 ### Optimalizace dávkového zpracování
 
-Pokud validujete více souborů najednou, zvažte paralelizaci:
+Při validaci více souborů zvažte paralelizaci:
 
 ```java
 List<String> files = Arrays.asList("doc1.pdf", "doc2.docx", "doc3.xlsx");
@@ -489,24 +494,14 @@ files.parallelStream()
     });
 ```
 
-**Upozornění:** Nepřehánějte paralelizaci. Pokud jste I/O‑bound (čtení z disku), nadměrný počet vláken nepomůže. Otestujte a najděte optimální počet vláken.
+**Upozornění:** Nepřehánějte paralelizaci. Pokud jste I/O‑bound (čtení z disku), příliš mnoho vláken nepomůže. Otestujte a najděte optimální počet vláken.
 
 ### Tipy pro ladění JVM
 
 Pro aplikace s velkým objemem dokumentů:  
 - Zvyšte velikost heapu: `-Xmx2g` (upravit podle potřeb).  
-- Sledujte garbage collection: použijte `-XX:+PrintGCDetails` k identifikaci problémů.  
-- Zvažte G1GC pro kratší pauzy: `-XX:+UseG1GC`.
-
-## Praktické aplikace a integrace
-
-Podívejme se na reálné scénáře, kde je detekce formátu souboru nezbytná.
-
-### 1. Systémy pro správu dokumentů
-
-**Scénář:** Uživatelé nahrávají dokumenty, které je potřeba indexovat, zpracovat a uložit.
-
-**Implementační vzor:**
+- Sledujte garbage collection: použijte `-XX:+PrintGCDetails` pro identifikaci problémů.  
+- Zvažte G1GC pro kratší pauzy: `-XX:+UseG1GC`.  
 
 ```java
 public class DocumentUploadHandler {
@@ -530,11 +525,15 @@ public class DocumentUploadHandler {
 }
 ```
 
-### 2. Integrace cloudového úložiště
+## Praktické aplikace a integrace
 
-**Scénář:** Synchronizace dokumentů z AWS S3 nebo Google Drive a zpracování jen podporovaných formátů.
+Podívejme se na reálné scénáře, kde je detekce formátu nezbytná.
 
-**Proč je to užitečné:** Vyhnete se stahování a pokusu o zpracování nepodporovaných souborů, čímž šetříte šířku pásma i výpočetní čas.
+### 1. Systémy pro správu dokumentů
+
+**Scénář:** Uživatelé nahrávají dokumenty, které je třeba indexovat, zpracovat a uložit.
+
+**Implementační vzor:**
 
 ```java
 public void syncFromS3(String bucketName) {
@@ -556,11 +555,11 @@ public void syncFromS3(String bucketName) {
 }
 ```
 
-### 3. Automatizace podnikových pracovních toků
+### 2. Integrace s cloudovým úložištěm
 
-**Scénář:** Směrování dokumentů různými zpracovatelskými pipeline podle typu.
+**Scénář:** Synchronizace dokumentů z AWS S3 nebo Google Drive a zpracování jen podporovaných formátů.
 
-**Příklad:** PDF jde do workflow pro podpis, tabulky do extrakce dat, obrázky do OCR.
+**Proč je to užitečné:** Vyhnete se stahování a pokusu o zpracování nepodporovaných souborů, čímž šetříte šířku pásma i čas.
 
 ```java
 public void routeDocument(String filePath) {
@@ -587,11 +586,11 @@ public void routeDocument(String filePath) {
 }
 ```
 
-### 4. Vytváření výběrů typů souborů
+### 3. Automatizace firemních workflow
 
-**Scénář:** Tvorba UI komponent s dynamickou podporou formátů.
+**Scénář:** Směrování dokumentů různými zpracovatelskými řetězci podle typu.
 
-**Frontend integrace:**
+**Příklad:** PDF jdou do workflow pro podpis, tabulky do extrakce dat, obrázky do OCR.
 
 ```java
 @RestController
@@ -608,7 +607,11 @@ public class FormatController {
 }
 ```
 
-Frontend pak může použít tento seznam k nastavení komponenty pro nahrávání souborů:
+### 4. Tvorba výběrů typů souborů
+
+**Scénář:** Vytváření UI komponent s dynamickou podporou formátů.
+
+**Příklad integrace frontendu:**
 
 ```javascript
 // Frontend code (for context, not part of Java implementation)
@@ -619,49 +622,57 @@ fetch('/api/supported-formats')
     });
 ```
 
-## Často kladené otázky
-
-**Q: Jak aktualizovat verzi knihovny GroupDocs.Signature v Maven?**  
-A: Změňte tag `<version>` ve vašem `pom.xml` na požadovanou verzi a spusťte `mvn clean install`. Vždy si přečtěte [poznámky k vydání](https://releases.groupdocs.com/signature/java/) pro případné breaking changes.
-
-**Q: Dokáže GroupDocs.Signature detekovat formáty souborů i když je přípona špatná?**  
-A: Ano. Knihovna provádí validaci založenou na obsahu, takže soubor přejmenovaný z `.exe` na `.pdf` bude odmítnut jako neplatný PDF během zpracování. `getSupportedFileTypes()` pouze vypisuje formáty, které knihovna zvládne; skutečná validace vyžaduje pokus o otevření souboru.
-
-**Q: Jaký je rozdíl mezi bezplatnou zkušební verzí a dočasnou licencí?**  
-A: Bezplatná zkušební verze poskytuje okamžitý přístup, ale obsahuje vodotisky a některá omezení funkcí. Dočasná licence poskytuje plnou funkčnost po 30 dnů bez vodotisků, ideální pro důkladné testování v prostředí podobném produkci.
-
-**Q: Jak by měl aplikace zacházet s nepodporovanými formáty souborů?**  
-A: Vraťte stručnou chybu typu „Unsupported format. Supported extensions are: .pdf, .docx, .xlsx, .png, .jpg.“ Zaznamenejte incident pro bezpečnostní monitoring a případně uživateli zobrazte tooltip s povolenými typy.
-
-**Q: Pracuje GroupDocs.Signature s šifrovanými nebo heslem chráněnými soubory?**  
-A: Ano, ale musíte při vytváření instance `Signature` předat heslo. Detekce formátu samotná heslo nevyžaduje, ale následné operace (např. přidání podpisu) jej potřebují.
-
-**Q: Existuje komunita nebo fórum podpory pro GroupDocs.Signature?**  
-A: Rozhodně! Navštivte [GroupDocs Forum](https://forum.groupdocs.com/c/signature/) pro diskuse, ukázky kódu a přímé odpovědi od týmu GroupDocs.
-
-## Zdroje
-
-**Dokumentace:**  
-- [GroupDocs.Signature for Java Documentation](https://docs.groupdocs.com/signature/java/) – Komplexní průvodci a tutoriály  
-- [API Reference](https://reference.groupdocs.com/signature/java/) – Kompletní API dokumentace se všemi třídami a metodami  
-
-**Stažení a licence:**  
-- [Download Library](https://releases.groupdocs.com/signature/java/) – Nejnovější vydání a historie verzí  
-- [Purchase Licenses](https://purchase.groupdocs.com/buy) – Ceny a licenční možnosti  
-- [Free Trial](https://releases.groupdocs.com/signature/java/) – Začněte testovat ihned  
-
-**Podpora a komunita:**  
-- [GroupDocs Forum](https://forum.groupdocs.com/c/signature/) – Diskuse a podpora komunity  
-
----
-
-**Poslední aktualizace:** 2026-08-19  
-**Testováno s:** GroupDocs.Signature 23.12 for Java  
-**Autor:** GroupDocs  
+Frontend pak může použít tento seznam k nastavení komponenty pro nahrávání souborů:
 
 ```xml
 <version>24.1</version>  <!-- Update to newer version -->
 ```
+
+## Často kladené otázky
+
+**Q: Jak aktualizovat verzi knihovny GroupDocs.Signature v Maven?**  
+A: Změňte tag `<version>` v souboru `pom.xml` na požadovanou verzi a spusťte `mvn clean install`. Vždy si přečtěte [poznámky k vydání](https://releases.groupdocs.com/signature/java/) pro případné breaking changes.
+
+**Q: Dokáže GroupDocs.Signature detekovat formát souboru i při špatné příponě?**  
+A: Ano. Knihovna provádí validaci založenou na obsahu, takže soubor přejmenovaný z `.exe` na `.pdf` bude odmítnut jako neplatný PDF. `getSupportedFileTypes()` pouze uvádí formáty, které knihovna dokáže zpracovat; skutečnou validaci typu souboru musíte provést při jeho otevření.
+
+**Q: Jaký je rozdíl mezi bezplatnou zkušební verzí a dočasnou licencí?**  
+A: Bezplatná zkušební verze poskytuje okamžitý přístup, ale obsahuje vodoznaky a některá omezení funkcí. Dočasná licence poskytuje plnou funkčnost po 30 dnů bez vodoznaků, ideální pro důkladné testování v prostředí podobném produkci.
+
+**Q: Jak mám v aplikaci zacházet s nepodporovanými formáty?**  
+A: Vraťte stručnou chybu typu „Nepodporovaný formát. Podporované přípony jsou: .pdf, .docx, .xlsx, .png, .jpg.“ Zaznamenejte incident pro bezpečnostní monitoring a zvažte UI tooltip, který uživateli zobrazí povolené typy.
+
+**Q: Funguje GroupDocs.Signature s šifrovanými nebo heslem chráněnými soubory?**  
+A: Ano, ale musíte při vytváření instance `Signature` poskytnout heslo. Samotná detekce formátu nevyžaduje heslo, ale následné operace (např. přidání podpisu) jej potřebují.
+
+**Q: Existuje komunita nebo fórum podpory pro GroupDocs.Signature?**  
+A: Určitě! Navštivte [GroupDocs Forum](https://forum.groupdocs.com/c/signature/) pro diskuse, ukázky kódu a přímé odpovědi od týmu GroupDocs.
+
+**Q: Jak programově vypsat jen dokumentové typy (bez obrázků)?**  
+A: Projděte kolekci `FileType` a filtrujte podle `FileType.getCategory() == FileCategory.DOCUMENT`. Tím získáte přípony jako `.pdf`, `.docx`, `.xlsx` a vynecháte typy obrázků.
+
+**Q: Jaký je doporučený způsob, jak po aktualizaci knihovny obnovit kešovaný seznam formátů?**  
+A: Restartujte JVM nebo znovu inicializujte statickou keš proměnnou. Protože seznam je neměnný, čerstvý start aplikace garantuje aktualizovaný katalog.
+
+## Zdroje
+
+**Dokumentace:**  
+- [GroupDocs.Signature for Java Documentation](https://docs.groupdocs.com/signature/java/) – komplexní průvodce a tutoriály  
+- [API Reference](https://reference.groupdocs.com/signature/java/) – úplná dokumentace API se všemi třídami a metodami  
+
+**Stahování a licence:**  
+- [Download Library](https://releases.groupdocs.com/signature/java/) – nejnovější verze a historie vydání  
+- [Purchase Licenses](https://purchase.groupdocs.com/buy) – ceny a licenční možnosti  
+- [Free Trial](https://releases.groupdocs.com/signature/java/) – zahajte testování ihned  
+
+**Podpora a komunita:**  
+- [GroupDocs Forum](https://forum.groupdocs.com/c/signature/) – diskuse a podpora  
+
+---
+
+**Poslední aktualizace:** 2026-12-21  
+**Testováno s:** GroupDocs.Signature 23.12 pro Java  
+**Autor:** GroupDocs  
 
 ```java
 try {
@@ -681,6 +692,6 @@ Signature signature = new Signature("protected.pdf", loadOptions);
 
 ## Související tutoriály
 
-- [Přidání QR kódu do PDF v Javě – Kompletní průvodce s GroupDocs.Signature](/signature/java/qr-code-signatures/qr-code-signatures-java-groupdocs/)
-- [Java Text Signature Search – Kompletní průvodce ověřováním dokumentů s GroupDocs.Signature](/signature/java/search-verification/java-text-signature-search-groupdocs-signature/)
-- [Digitální podpis v Javě – Kompletní průvodce načítáním certifikátů a podepisováním dokumentů](/signature/java/digital-signatures/digital-signature-loading-signing-groupdocs-java/)
+- [Add QR Code to PDF Java - Complete Guide with GroupDocs.Signature](/signature/java/qr-code-signatures/qr-code-signatures-java-groupdocs/)
+- [Java Text Signature Search - A Complete Guide to Document Verification with GroupDocs.Signature](/signature/java/search-verification/java-text-signature-search-groupdocs-signature/)
+- [Digital Signature in Java - Complete Guide to Certificate Loading and Document Signing](/signature/java/digital-signatures/digital-signature-loading-signing-groupdocs-java/)

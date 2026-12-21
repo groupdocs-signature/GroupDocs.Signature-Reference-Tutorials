@@ -1,27 +1,30 @@
 ---
 categories:
 - Java Document Processing
-date: '2026-08-19'
-description: Tutoriel Java check file extension qui montre comment détecter le file
-  format java, valider le file type java, et vérifier le contenu du fichier en utilisant
-  GroupDocs.Signature. Inclut des code snippets, des troubleshooting tips et les best
-  practices.
+date: '2026-12-21'
+description: Apprenez à vérifier l'extension de fichier java et à valider les formats
+  de documents avec GroupDocs.Signature. Ce guide étape par étape montre la détection,
+  la validation et des conseils de bonnes pratiques pour une gestion robuste des fichiers
+  Java.
+images:
+- /java/advanced-options/groupdocs-signature-java-file-format-support/og-image.png
 keywords:
-- java check file extension
+- check file extension java
+- validate file type java
 - detect file format java
-- java verify file content
-- how to validate file type java
 - java file format validation
-lastmod: '2026-08-19'
-linktitle: Guide de détection du File Format Java
-og_description: Le tutoriel Java check file extension montre comment détecter le file
-  format java, valider le file type java, et vérifier le contenu du fichier avec GroupDocs.Signature.
-  Apprenez les best practices et obtenez du ready-to-use code.
+- java document processing
+lastmod: '2026-12-21'
+linktitle: Guide de détection des formats de fichiers Java
+og_description: Vérifiez l'extension de fichier java avec GroupDocs.Signature. Découvrez
+  comment détecter, valider et sécuriser les types de documents en Java — code complet,
+  pièges à éviter et conseils de performance.
 og_image_alt: Guide to detecting and validating file formats in Java using GroupDocs.Signature
-og_title: Java check file extension – détecter et valider les types de documents
+og_title: Vérifier l'extension de fichier java – détecter et valider les types de
+  documents
 schemas:
 - author: GroupDocs
-  dateModified: '2026-08-19'
+  dateModified: '2026-12-21'
   description: Learn how to check file extension java and validate document formats
     using GroupDocs.Signature. Complete guide with code examples, troubleshooting
     tips, and best practices for document type checking.
@@ -58,63 +61,66 @@ tags:
 - document-management
 - format-detection
 - java check file extension
-title: Java check file extension – détecter et valider les types de documents
+title: Vérifier l'extension de fichier java – détecter et valider les types de documents
 type: docs
 url: /fr/java/advanced-options/groupdocs-signature-java-file-format-support/
 weight: 1
 ---
 
-# vérifier l'extension de fichier Java – détecter et valider les types de documents
+# Vérifier l'extension de fichier java – détecter et valider les types de documents
 
-L’une des tâches les plus courantes consiste à **java check file extension** avant de traiter un document.  
+One of the most common tasks is to **check file extension java** before processing a document.  
 
-Vous avez déjà téléchargé un fichier pour voir votre application planter parce que le format n’était pas celui attendu ? Vous n’êtes pas seul. Détecter et valider les formats de fichiers en Java est essentiel pour créer des applications de traitement de documents robustes—mais c’est plus compliqué que de simplement vérifier les extensions (qui peuvent être facilement usurpées ou incorrectes).
+Ever uploaded a file only to have your application crash because it wasn't the expected format? You're not alone. Detecting and validating file formats in Java is crucial for building robust document processing applications—but it's trickier than checking file extensions (which can be easily spoofed or incorrect).
 
-Dans ce guide, vous apprendrez à détecter de façon fiable les formats de fichiers en Java en utilisant GroupDocs.Signature, une bibliothèque puissante qui va bien au‑delà de la simple vérification d’extension. Que vous construisiez un système de gestion de documents, validiez des téléchargements d’utilisateurs ou intégriez des services de stockage cloud, vous découvrirez des techniques pratiques pour gérer en toute confiance une grande variété de types de documents.
+In this guide, you'll learn how to reliably detect file formats in Java using GroupDocs.Signature, a powerful library that goes beyond simple extension checking. Whether you're building a document management system, validating user uploads, or integrating with cloud storage services, you'll discover practical techniques to handle diverse document types confidently.
 
-**Ce que vous allez apprendre :**
-- Comment récupérer programmatique les formats de fichiers pris en charge en Java
-- Quand utiliser la détection basée sur la bibliothèque versus les approches natives de Java
-- Les pièges courants lors de la validation des types de fichiers (et comment les éviter)
-- Scénarios d’intégration réels et astuces d’optimisation des performances
-- Stratégies de dépannage pour les problèmes de détection de format
+**What you'll learn:**
+- How to programmatically retrieve supported file formats in Java  
+- When to use library‑based detection vs. built‑in Java approaches  
+- Common pitfalls when validating file types (and how to avoid them)  
+- Real‑world integration scenarios and performance optimisation tips  
+- Troubleshooting strategies for format detection issues  
 
-À la fin, vous disposerez d’une implémentation fonctionnelle que vous pourrez intégrer immédiatement dans vos applications Java. Commençons par nous assurer que vous avez tout le nécessaire.
+By the end, you'll have a working implementation that you can drop into your Java applications right away. Let's get started by making sure you have everything you need.
 
 ## Réponses rapides
-- **Quelle est la façon la plus rapide de java check file extension ?** Utilisez `Signature.getSupportedFileTypes()` pour récupérer la liste complète et comparer l’extension du fichier avec celle‑ci.
-- **Ai‑je besoin d’une licence pour utiliser GroupDocs.Signature ?** Un essai gratuit suffit pour le développement ; une licence permanente supprime toutes les limites d’évaluation.
-- **Puis‑je valider les téléchargements sans lire le fichier entier ?** Oui—GroupDocs.Signature inspecte l’en‑tête du fichier, ce qui est bien moins coûteux que de charger le document complet.
-- **Combien de formats GroupDocs.Signature prend‑il en charge ?** Plus de 50 formats d’entrée et de sortie, dont PDF, DOCX, XLSX, PPTX, JPG, PNG, et bien d’autres.
-- **Le cache de la liste des formats est‑il nécessaire ?** Le cache élimine le surcoût de réflexion répété et améliore le débit pour les services à haut volume.
+- **What is the fastest way to check file extension java?** Use `Signature.getSupportedFileTypes()` to retrieve the full list and compare the file’s extension against it.  
+- **Do I need a license to use GroupDocs.Signature?** A free trial works for development; a permanent license removes all evaluation limits.  
+- **Can I validate uploads without reading the whole file?** Yes—GroupDocs.Signature inspects the file header, which is far cheaper than loading the entire document.  
+- **How many formats does GroupDocs.Signature support?** Over 50 input and output formats, including PDF, DOCX, XLSX, PPTX, JPG, PNG, and many more.  
+- **Is caching the format list necessary?** Caching eliminates repeated reflection overhead and improves throughput for high‑volume services.
 
-## Qu’est‑ce que java check file extension ?
-`java check file extension` désigne le processus de confirmation du vrai type d’un fichier en examinant son en‑tête et ses métadonnées plutôt qu’en se basant uniquement sur le suffixe du nom de fichier. Cela permet de détecter tôt les fichiers renommés de façon malveillante, d’éviter les brèches de sécurité dues à des extensions usurpées, et de garantir que seules les types de documents pris en charge sont traités par votre application.
+## Qu'est-ce que vérifier l'extension de fichier java ?
+**Check file extension java** means verifying a file’s true type by examining its binary header and metadata rather than trusting the filename suffix alone. This approach stops maliciously renamed files from slipping through, protects your system from security risks, and guarantees that only supported document types reach the processing pipeline.
+
+## Pourquoi utiliser GroupDocs.Signature pour la détection de format ?
+GroupDocs.Signature supports **50+** input and output formats — including PDF, DOCX, XLSX, PPTX, PNG, and JPG — and can process multi‑hundred‑page documents without loading the entire file into memory. Its content‑based detection validates the actual file structure, eliminating the false‑positives that pure extension checks produce.
 
 ## Prérequis
 
-Avant de plonger dans la détection de format, assurez‑vous d’avoir les éléments suivants prêts :
+Before diving into file format detection, make sure you have these essentials ready:
 
 ### Bibliothèques requises et versions
-- **GroupDocs.Signature Library** : version 23.12 ou supérieure (nous utiliserons la dernière version stable)
-- **Java Development Kit** : JDK 1.8 ou supérieur (JDK 11+ recommandé pour de meilleures performances)
-- **Outil de construction** : Maven 3.x ou Gradle 6.x pour la gestion des dépendances
+- **GroupDocs.Signature Library**: Version 23.12 or later (we'll use the latest stable release)  
+- **Java Development Kit**: JDK 1.8 or higher (JDK 11+ recommended for better performance)  
+- **Build tool**: Maven 3.x or Gradle 6.x for dependency management  
 
-### Conditions d’installation de l’environnement
-Vous devez être à l’aise avec :
-- Les concepts de base de la programmation Java (classes, boucles, imports)
-- L’utilisation de Maven ou Gradle pour gérer les dépendances
-- L’exécution d’applications Java depuis votre IDE ou la ligne de commande
+### Exigences de configuration de l'environnement
+You should be comfortable with:
+- Basic Java programming concepts (classes, loops, imports)  
+- Using Maven or Gradle to manage dependencies  
+- Running Java applications from your IDE or command line  
 
-**Astuce rapide :** Si vous traitez de gros documents ou prévoyez un traitement concurrent, allouez suffisamment de mémoire heap à votre JVM (nous aborderons l’optimisation plus tard).
+**Quick tip:** If you're working with large documents or planning to process files concurrently, allocate sufficient heap memory to your JVM (we'll cover optimisation later).
 
 ## Configuration de GroupDocs.Signature pour Java
 
-Intégrer GroupDocs.Signature à votre projet est simple—choisissez votre outil de construction préféré et suivez les étapes.
+Getting GroupDocs.Signature into your project is straightforward—choose your preferred build tool and follow along.
 
 ### Utilisation de Maven
 
-Ajoutez cette dépendance à votre fichier `pom.xml` :
+Add this dependency to your `pom.xml` file:
 
 ```xml
 <dependency>
@@ -124,36 +130,36 @@ Ajoutez cette dépendance à votre fichier `pom.xml` :
 </dependency>
 ```
 
-Après avoir ajouté la dépendance, exécutez `mvn clean install` pour télécharger la bibliothèque.
+After adding the dependency, run `mvn clean install` to download the library.
 
 ### Utilisation de Gradle
 
-Incluez cette ligne dans votre fichier `build.gradle` :
+Include this line in your `build.gradle` file:
 
 ```gradle
 implementation 'com.groupdocs:groupdocs-signature:23.12'
 ```
 
-Puis synchronisez votre projet Gradle ou lancez `gradle build`.
+Then sync your Gradle project or run `gradle build`.
 
 ### Alternative de téléchargement direct
 
-Vous n’utilisez pas d’outil de construction ? Vous pouvez télécharger le JAR directement depuis [GroupDocs.Signature for Java releases](https://releases.groupdocs.com/signature/java/) et l’ajouter manuellement à votre classpath. (Même si Maven ou Gradle vous éviteront bien des maux de tête à long terme.)
+Not using a build tool? You can download the JAR directly from [GroupDocs.Signature for Java releases](https://releases.groupdocs.com/signature/java/) and add it to your classpath manually. (Although Maven or Gradle will save you headaches down the road.)
 
-### Étapes d’obtention de licence
+### Étapes d'acquisition de licence
 
-GroupDocs.Signature propose des options de licence flexibles :
+GroupDocs.Signature offers flexible licensing options:
 
-- **Essai gratuit** : idéal pour les tests—commencez immédiatement sans carte de crédit grâce à [no credit card required](https://releases.groupdocs.com/signature/java/)
-- **Licence temporaire** : besoin de plus de temps pour évaluer ? Demandez une licence temporaire de 30 jours pour un accès illimité
-- **Achat** : quand vous êtes prêt pour la production, procurez‑vous une licence permanente via la [GroupDocs Purchase Page](https://purchase.groupdocs.com/buy)
+- **Free trial**: Perfect for testing—get started immediately with [no credit card required](https://releases.groupdocs.com/signature/java/)  
+- **Temporary license**: Need more time to evaluate? Request a 30‑day temporary license for unrestricted access  
+- **Purchase**: Once you're ready for production, grab a permanent license from the [GroupDocs Purchase Page](https://purchase.groupdocs.com/buy)  
 
-**Conseil pro :** Commencez avec l’essai gratuit pour explorer toutes les fonctionnalités. La licence temporaire supprime les filigranes et les limitations si vous avez besoin d’une période d’évaluation prolongée.
+**Pro tip:** Start with the free trial to explore all features. The temporary license removes watermarks and limitations if you need extended evaluation time.
 
-## Qu’est‑ce que la classe Signature ?
-`Signature` est le point d’entrée principal pour toutes les opérations de GroupDocs.Signature. Elle encapsule le chargement de documents, la gestion des formats et le traitement des signatures. La classe fournit des méthodes pour ouvrir des documents, récupérer les formats pris en charge et appliquer ou vérifier des signatures sur de nombreux types de fichiers.
+## Qu'est-ce que la classe Signature ?
+The `Signature` class is the primary entry point of the GroupDocs.Signature library. It represents a single document and offers methods to load the file, detect its format, and apply or verify signatures. By encapsulating all core functionality, it simplifies working with any of the supported file types in a consistent API.
 
-Voici comment initialiser GroupDocs.Signature dans votre application Java :
+You initialise GroupDocs.Signature in your Java application like this:
 
 ```java
 import com.groupdocs.signature.Signature;
@@ -162,33 +168,31 @@ import com.groupdocs.signature.Signature;
 Signature signature = new Signature("sample.pdf");
 ```
 
-Cela crée un objet signature pour le document spécifié. Vous utiliserez ce modèle lorsque vous travaillerez avec des documents réels, mais pour récupérer les formats pris en charge, aucun fichier spécifique n’est nécessaire (nous le verrons dans la section suivante).
+## Guide d'implémentation
 
-## Guide d’implémentation
+Here’s where things get practical. We’ll build a simple utility that retrieves all supported file formats—think of it as creating a “compatibility checker” for your document processing pipeline.
 
-Place maintenant la partie pratique. Nous allons créer un petit utilitaire qui récupère tous les formats de fichiers pris en charge—considérez‑le comme un “vérificateur de compatibilité” pour votre pipeline de traitement de documents.
+### Pourquoi cela importe
 
-### Pourquoi c’est important
+Before you spend time implementing document processing features, you need to know what file types your library supports. This implementation gives you that information dynamically, which means:
+- No hard‑coding file extension lists that become outdated  
+- Easy validation of user uploads against supported formats  
+- Quick reference for building file‑type filters in your UI  
 
-Avant d’investir du temps dans les fonctionnalités de traitement, vous devez connaître les types de fichiers que votre bibliothèque supporte. Cette implémentation vous fournit cette information dynamiquement, ce qui signifie :
-- Pas de listes d’extensions codées en dur qui deviennent obsolètes
-- Validation facile des téléchargements d’utilisateurs contre les formats pris en charge
-- Référence rapide pour construire des filtres de type de fichier dans votre UI
+### Implémentation étape par étape
 
-### Implémentation pas à pas
+**1. Import necessary classes**
 
-**1. Importer les classes nécessaires**
-
-`FileType` est la porte d’entrée de la détection de format — il contient toutes les métadonnées sur les types de documents supportés. La méthode `Signature.getSupportedFileTypes()` renvoie une collection d’objets `FileType` représentant chaque format que la bibliothèque peut gérer.
+`FileType` is the gateway to format detection—it contains all the metadata about supported document types. The method `Signature.getSupportedFileTypes()` returns a collection of `FileType` objects representing every format the library can handle.
 
 ```java
 import com.groupdocs.signature.domain.documentpreview.FileType;
 import java.util.List;
 ```
 
-**2. Créer la classe de récupération**
+**2. Create the retrieval class**
 
-Voici l’implémentation complète :
+Here’s the complete implementation:
 
 ```java
 public class GetSupportedFileFormats {
@@ -204,14 +208,14 @@ public class GetSupportedFileFormats {
 }
 ```
 
-**Ce qui se passe ici :**  
-- `Signature.getSupportedFileTypes()` interroge le registre interne de la bibliothèque et renvoie une liste complète des formats pris en charge sous forme d’objets `FileType`.  
-- La boucle parcourt chaque format et affiche son extension (ex. `.pdf`, `.docx`, `.xlsx`).  
-- Chaque objet `FileType` contient également des métadonnées supplémentaires que vous pouvez exploiter (nous les explorerons ci‑dessous).
+**What’s happening here:**  
+- `Signature.getSupportedFileTypes()` queries the library’s internal registry and returns a complete list of supported formats as `FileType` objects.  
+- The loop iterates through each format and outputs its extension (like `.pdf`, `.docx`, `.xlsx`).  
+- Each `FileType` object also contains additional metadata you can access (we’ll explore that below).
 
 ### Au‑delà des extensions de base
 
-L’objet `FileType` vous donne plus que les seules extensions. Voici ce que vous pouvez récupérer d’autre :
+The `FileType` object gives you more than just extensions. Here’s what else you can retrieve:
 
 ```java
 for (FileType fileType : supportedFileTypes) {
@@ -221,64 +225,58 @@ for (FileType fileType : supportedFileTypes) {
 }
 ```
 
-C’est utile lorsque vous devez afficher des noms de format conviviaux ou regrouper les formats par catégorie (documents vs tableurs vs images).
+This is useful when you need to display user‑friendly format names or group formats by type (documents vs. spreadsheets vs. images).
 
-## Comment java check file extension ?
+## Comment vérifier l'extension de fichier en Java ?
+Load the file name, extract its suffix, and compare it against the cached list returned by `Signature.getSupportedFileTypes()`. This two‑step approach guarantees you are checking against an up‑to‑date catalog rather than a hard‑coded array. It also prevents spoofed extensions because GroupDocs.Signature validates the file header before any further processing, ensuring that the content truly matches the claimed type.
 
-Chargez le nom du fichier, extrayez son suffixe et comparez‑le à la liste mise en cache renvoyée par `Signature.getSupportedFileTypes()`. Cette approche en deux étapes garantit que vous vous basez sur un catalogue à jour plutôt que sur un tableau codé en dur. Elle empêche également les extensions usurpées, car GroupDocs.Signature valide l’en‑tête du fichier avant tout traitement supplémentaire, assurant que le contenu correspond réellement au type déclaré.
+## Qu'est-ce que GroupDocs.Signature ?
+GroupDocs.Signature is a Java library that enables developers to add, verify, and manage digital signatures across more than 50 document formats. It provides a unified API for PDF, Office, images, and many other types, handling complex validation scenarios such as encrypted files, password‑protected documents, and multi‑page signatures. The library also offers content‑based format detection, which helps prevent processing of maliciously renamed files.
 
-## Qu’est‑ce que GroupDocs.Signature ?
-GroupDocs.Signature est une bibliothèque Java qui permet aux développeurs d’ajouter, de vérifier et de gérer des signatures numériques sur plus de 50 formats de documents. Elle offre une API unifiée pour PDF, Office, images et bien d’autres types, gérant des scénarios de validation complexes tels que les fichiers chiffrés, les documents protégés par mot de passe et les signatures multi‑pages. La bibliothèque propose également une détection de format basée sur le contenu, ce qui aide à prévenir le traitement de fichiers renommés de façon malveillante.
+## Pourquoi utiliser la détection basée sur une bibliothèque plutôt que les méthodes intégrées de Java ?
+Library‑based detection inspects the actual file header and internal structure, ensuring that the content truly matches the claimed format. Built‑in methods like `Files.probeContentType` or simple string suffix checks can be fooled by renaming malicious executables to `.pdf`. GroupDocs.Signature eliminates this risk by performing deep content analysis before any further processing, providing a higher security guarantee for your application.
 
-## Pourquoi privilégier la détection basée sur la bibliothèque plutôt que les méthodes natives de Java ?
+## Quand devrais‑je mettre en cache les formats de fichiers pris en charge ?
+Cache the format list at application startup or the first time you need it, and reuse the immutable collection for the lifetime of the JVM. Caching is especially beneficial in high‑throughput web services where each request might otherwise trigger reflection‑heavy library initialisation, adding milliseconds of latency per call. By storing the list once, you reduce CPU overhead and improve overall response times.
 
-La détection basée sur la bibliothèque inspecte l’en‑tête réelle du fichier et sa structure interne, garantissant que le contenu correspond réellement au format déclaré. Les méthodes natives comme `Files.probeContentType` ou les simples vérifications de suffixe peuvent être trompées en renommant un exécutable malveillant en `.pdf`. GroupDocs.Signature élimine ce risque en effectuant une analyse profonde du contenu avant tout traitement, offrant ainsi une garantie de sécurité supérieure pour votre application.
+## Comment gérer les formats de fichiers non pris en charge en Java ?
+Detect the unsupported format early, log the attempt for audit purposes, and return a clear error message to the user that lists the allowed extensions. This approach improves user experience and reduces unnecessary processing load on your backend, while also providing security teams with visibility into potential misuse attempts.
 
-## Quand faut‑il mettre en cache les formats de fichiers pris en charge ?
+## Cas d'utilisation parfaits
 
-Mettez en cache la liste des formats au démarrage de l’application ou la première fois qu’elle est requise, puis réutilisez cette collection immuable pendant toute la durée de vie de la JVM. Le cache est particulièrement bénéfique dans les services web à haut débit où chaque requête pourrait sinon déclencher une initialisation lourde de la bibliothèque, ajoutant plusieurs millisecondes de latence par appel. En stockant la liste une seule fois, vous réduisez la charge CPU et améliorez les temps de réponse globaux.
+**1. Building document upload validators**  
+When users upload files to your application, you want to validate formats server‑side (never trust client‑side validation alone). This approach lets you check against a comprehensive list of supported formats before processing.
 
-## Comment gérer les formats de fichiers non pris en charge en Java ?
+**2. Creating dynamic file‑type filters**  
+Building a file picker or upload interface? Generate your allowed formats list dynamically instead of maintaining a static array that falls out of sync with your library’s capabilities.
 
-Détectez le format non supporté dès le départ, consignez la tentative à des fins d’audit, et renvoyez un message d’erreur clair à l’utilisateur listant les extensions autorisées. Cette approche améliore l’expérience utilisateur et réduit la charge de traitement inutile sur votre backend, tout en offrant aux équipes de sécurité une visibilité sur les tentatives d’abus potentielles.
+**3. Multi‑format document processing pipelines**  
+If you’re processing documents from various sources (email attachments, cloud storage, user uploads), you need reliable format detection to route files to the appropriate handlers.
 
-## Quand utiliser cette approche
+**4. Integration with cloud storage services**  
+When syncing with AWS S3, Google Drive, or Azure Blob Storage, validate document compatibility before downloading and processing files—saves bandwidth and processing time.
 
-### Cas d’utilisation idéaux
+## Quand Java intégré peut suffire
 
-**1. Validation des téléchargements de documents**  
-Lorsque les utilisateurs téléversent des fichiers, vous devez valider les formats côté serveur (ne jamais se fier uniquement à la validation côté client). Cette méthode vous permet de vérifier contre une liste exhaustive de formats supportés avant tout traitement.
+For simpler scenarios, Java’s built‑in approaches might suffice:
+- **File extension checking only**: `file.getName().endsWith(".pdf")`  
+- **MIME type detection**: `Files.probeContentType(path)`  
+- **Basic validation**: When you control the upload source and trust the file extensions  
 
-**2. Création de filtres dynamiques de type de fichier**  
-Vous construisez un sélecteur de fichiers ou une interface de téléchargement ? Générez votre liste de formats autorisés dynamiquement au lieu de maintenir un tableau statique qui pourrait devenir désynchronisé avec les capacités de votre bibliothèque.
-
-**3. Pipelines de traitement de documents multi‑format**  
-Si vous traitez des documents provenant de sources diverses (pièces jointes d’e‑mail, stockage cloud, téléchargements utilisateurs), vous avez besoin d’une détection fiable pour acheminer chaque fichier vers le bon gestionnaire.
-
-**4. Intégration avec des services de stockage cloud**  
-Lors de la synchronisation avec AWS S3, Google Drive ou Azure Blob Storage, validez la compatibilité du document avant de le télécharger et de le traiter—cela économise bande passante et temps de calcul.
-
-### Quand les méthodes natives de Java peuvent suffire
-
-Pour des scénarios plus simples, les approches natives de Java peuvent être suffisantes :
-- **Vérification d’extension uniquement** : `file.getName().endsWith(".pdf")`
-- **Détection MIME** : `Files.probeContentType(path)`
-- **Validation basique** : lorsque vous contrôlez la source du téléchargement et faites confiance aux extensions de fichier
-
-**Avertissement important :** Les méthodes natives peuvent être trompées. Un fichier renommé de `malicious.exe` en `document.pdf` passera les vérifications d’extension mais échouera la validation correcte. GroupDocs.Signature effectue une inspection plus profonde.
+**Important caveat:** Built‑in methods can be fooled. A file renamed from `malicious.exe` to `document.pdf` will pass extension checks but fail proper validation. GroupDocs.Signature performs deeper inspection.
 
 ## Problèmes courants et dépannage
 
-### Problème 1 : Liste vide ou nulle renvoyée
+### Problème 1 : Liste vide ou nulle renvoyée
 
-**Symptôme :** `Signature.getSupportedFileTypes()` renvoie une liste vide ou null.
+**Symptom:** `Signature.getSupportedFileTypes()` returns an empty list or null.  
 
-**Causes & solutions :**  
-- **Bibliothèque mal initialisée** – vérifiez que votre dépendance Maven/Gradle est correctement ajoutée et synchronisée.  
-- **Incompatibilité de version** – assurez‑vous d’utiliser la version 23.12 ou supérieure (les versions antérieures peuvent avoir des API différentes).  
-- **Problèmes de classpath** – si vous utilisez des JAR manuels, confirmez qu’ils sont bien présents dans le classpath.
+**Causes & solutions:**  
+- **Library not properly initialised** – verify your Maven/Gradle dependency is correctly added and synced.  
+- **Version compatibility** – ensure you’re using version 23.12 or later (earlier versions may have different APIs).  
+- **Classpath issues** – if using manual JAR files, confirm they’re properly added to your classpath.  
 
-**Correction rapide :**
+**Quick fix:**
 
 ```java
 List<FileType> formats = FileType.getSupportedFileTypes();
@@ -288,16 +286,16 @@ if (formats == null || formats.isEmpty()) {
 }
 ```
 
-### Problème 2 : Format attendu manquant
+### Problème 2 : Format attendu manquant
 
-**Symptôme :** Un format que vous pensez supporté n’apparaît pas dans la liste.
+**Symptom:** A format you expect to work isn’t in the supported list.  
 
-**Raisons possibles :**  
-- Vous utilisez un format spécialisé nécessitant des plugins supplémentaires (certains formats CAD ou d’imagerie médicale requièrent des modules distincts).  
-- Le format a été ajouté dans une version plus récente — consultez les notes de version.  
-- Le format est supporté en lecture mais pas pour les opérations de signature (GroupDocs.Signature se concentre sur l’ajout de signatures ; toutes les opérations ne sont pas disponibles pour chaque format).
+**Possible reasons:**  
+- You’re using a specialised format that requires additional plugins (some CAD or medical imaging formats need separate modules).  
+- The format was added in a newer version – check the release notes.  
+- The format is supported for reading but not for signature operations (GroupDocs.Signature is primarily for adding signatures; not all operations support all formats equally).  
 
-**Approche de débogage :**
+**Debugging approach:**
 
 ```java
 // Check for specific format
@@ -306,11 +304,11 @@ boolean hasPDF = supportedFileTypes.stream()
 System.out.println("PDF supported: " + hasPDF);
 ```
 
-### Problème 3 : Dégradation des performances avec de longues listes de formats
+### Problème 3 : Dégradation des performances avec de grandes listes de formats
 
-**Symptôme :** Appeler `Signature.getSupportedFileTypes()` de façon répétée ralentit votre application.
+**Symptom:** Calling `Signature.getSupportedFileTypes()` repeatedly slows down your application.  
 
-**Solution :** Mettez les résultats en cache ! Cette liste ne change pas pendant l’exécution :
+**Solution:** Cache the results! This list doesn’t change during runtime:
 
 ```java
 public class FormatCache {
@@ -325,14 +323,14 @@ public class FormatCache {
 }
 ```
 
-### Problème 4 : Limitations liées à la licence
+### Problème 4 : Limitations liées à la licence
 
-**Symptôme :** Avertissements d’évaluation ou support limité de certains formats.
+**Symptom:** Getting evaluation warnings or limited format support.  
 
-**Solution :**  
-- Appliquez votre licence avant d’appeler toute méthode GroupDocs.  
-- Vérifiez que le chemin du fichier de licence est correct.  
-- Contrôlez la date d’expiration si vous utilisez une licence à durée limitée.
+**Solution:**  
+- Apply your license before calling any GroupDocs methods.  
+- Verify your license file path is correct.  
+- Check license expiration date if using a time‑limited licence.  
 
 ```java
 try {
@@ -343,11 +341,11 @@ try {
 }
 ```
 
-## Bonnes pratiques pour la détection de format de fichier
+## Meilleures pratiques pour la détection de format de fichier
 
 ### 1. Valider tôt, échouer rapidement
 
-Effectuez la validation des formats dès le début de votre pipeline de traitement :
+Check file formats as early as possible in your processing pipeline:
 
 ```java
 public boolean validateFileFormat(String filePath) {
@@ -366,9 +364,9 @@ public boolean validateFileFormat(String filePath) {
 }
 ```
 
-### 2. Fournir un retour clair à l’utilisateur
+### 2. Fournir un retour clair à l'utilisateur
 
-Lors du rejet d’un fichier, indiquez précisément quels formats SONT supportés :
+When rejecting files, tell users exactly which formats ARE supported:
 
 ```java
 public String getSupportedFormatsMessage() {
@@ -381,9 +379,9 @@ public String getSupportedFormatsMessage() {
 }
 ```
 
-### 3. Ne pas se fier uniquement aux extensions
+### 3. Ne pas se fier uniquement aux extensions de fichiers
 
-Un fichier renommé de `.exe` en `.pdf` aura une extension `.pdf` mais ne sera pas un PDF valide. GroupDocs.Signature valide le contenu réel, pas seulement l’extension—mais il est recommandé de combiner les deux approches :
+A file renamed from `.exe` to `.pdf` will have a `.pdf` extension but won’t be a valid PDF. GroupDocs.Signature validates actual content, not just extensions – but you should still combine approaches:
 
 ```java
 // First check extension (fast)
@@ -400,9 +398,9 @@ try (Signature signature = new Signature(file)) {
 }
 ```
 
-### 4. Gérer les exceptions avec soin
+### 4. Gérer les exceptions avec grâce
 
-La validation de fichier peut échouer pour de nombreuses raisons au‑delà des formats non supportés :
+File validation can fail for many reasons beyond unsupported formats:
 
 ```java
 public ValidationResult validateDocument(String path) {
@@ -419,14 +417,14 @@ public ValidationResult validateDocument(String path) {
 }
 ```
 
-### 5. Surveiller les changements de support de format
+### 5. Surveiller les changements de prise en charge des formats
 
-Lors d’une mise à jour de la bibliothèque GroupDocs.Signature, consultez les notes de version pour :
-- Nouveaux formats supportés  
-- Formats dépréciés  
-- Modifications du comportement de détection  
+When updating the GroupDocs.Signature library, check release notes for:
+- New supported formats  
+- Deprecated format support  
+- Changed behaviour in format detection  
 
-Envisagez d’ajouter des tests unitaires vérifiant que les formats attendus sont bien pris en charge :
+Consider adding unit tests that verify expected formats are supported:
 
 ```java
 @Test
@@ -445,11 +443,11 @@ public void testEssentialFormatsSupported() {
 
 ## Considérations de performance
 
-Optimiser la détection de format peut sembler anodin, mais cela compte lorsqu’on traite des milliers de documents ou des téléchargements concurrents.
+Optimising file format detection might seem minor, but it matters when processing thousands of documents or handling concurrent uploads.
 
 ### Gestion de la mémoire
 
-**Stratégie de cache :** Comme indiqué précédemment, mettez en cache la liste des formats supportés :
+**Caching strategy:** As mentioned earlier, cache the supported formats list:
 
 ```java
 // Good: Load once, reuse many times
@@ -463,14 +461,14 @@ public boolean isSupported(String ext) {
 }
 ```
 
-**Pourquoi c’est important :** Charger la liste implique de la réflexion et l’initialisation interne de la bibliothèque. Le faire une seule fois économise des cycles CPU et des allocations mémoire.
+**Why it matters:** Loading the format list involves reflection and internal library initialisation. Doing this once saves CPU cycles and memory allocations.
 
-### Directives d’utilisation des ressources
+### Lignes directrices d'utilisation des ressources
 
-**Scénarios à haut volume :**  
-- Utilisez un cache thread‑safe pour les listes de formats (l’exemple ci‑dessus est immutable et donc thread‑safe).  
-- Envisagez une initialisation paresseuse si votre application n’a pas toujours besoin de la détection de format.  
-- Fermez rapidement les objets `Signature` après traitement pour libérer les ressources.
+**For high‑volume scenarios:**  
+- Use a thread‑safe cache for format lists (the example above is thread‑safe since it’s immutable).  
+- Consider lazy initialisation if your application doesn’t always need format detection.  
+- When processing documents, close `Signature` objects promptly to free resources.  
 
 ```java
 try (Signature signature = new Signature(filePath)) {
@@ -480,7 +478,7 @@ try (Signature signature = new Signature(filePath)) {
 
 ### Optimisation du traitement par lots
 
-Si vous validez plusieurs fichiers, pensez à la parallélisation :
+If validating multiple files, consider parallelisation:
 
 ```java
 List<String> files = Arrays.asList("doc1.pdf", "doc2.docx", "doc3.xlsx");
@@ -494,24 +492,14 @@ files.parallelStream()
     });
 ```
 
-**Attention :** Ne parallélisez pas excessivement. Si votre goulot d’étranglement est l’I/O (lecture disque), trop de threads n’apporteront aucun gain. Testez pour trouver le nombre optimal de threads.
+**Caution:** Don’t over‑parallelise. If you’re I/O‑bound (reading from disk), excessive threads won’t help. Test to find your optimal thread count.
 
-### Astuces de réglage JVM
+### Conseils d'optimisation JVM
 
-Pour les applications lourdes en documents :  
-- Augmentez la taille du heap : `-Xmx2g` (ajustez selon vos besoins).  
-- Surveillez le garbage collection : utilisez `-XX:+PrintGCDetails` pour identifier les problèmes.  
-- Envisagez G1GC pour des pauses plus courtes : `-XX:+UseG1GC`.
-
-## Applications pratiques et intégrations
-
-Examinons des scénarios réels où la détection de format devient indispensable.
-
-### 1. Systèmes de gestion de documents
-
-**Scénario :** Les utilisateurs téléversent des documents qui doivent être indexés, traités et stockés.
-
-**Modèle d’implémentation :**
+For document‑heavy applications:  
+- Increase heap size: `-Xmx2g` (adjust based on your needs).  
+- Monitor garbage collection: Use `-XX:+PrintGCDetails` to identify issues.  
+- Consider G1GC for better pause times: `-XX:+UseG1GC`.  
 
 ```java
 public class DocumentUploadHandler {
@@ -535,11 +523,15 @@ public class DocumentUploadHandler {
 }
 ```
 
-### 2. Intégration avec le stockage cloud
+## Applications pratiques et intégration
 
-**Scénario :** Synchronisation de documents depuis AWS S3 ou Google Drive et traitement uniquement des formats supportés.
+Let’s look at real‑world scenarios where file format detection becomes essential.
 
-**Utilité :** Éviter le téléchargement et le traitement de fichiers non supportés, économisant bande passante et temps de calcul.
+### 1. Systèmes de gestion de documents
+
+**Scenario:** Users upload documents that need to be indexed, processed, and stored.
+
+**Implementation pattern:**
 
 ```java
 public void syncFromS3(String bucketName) {
@@ -561,11 +553,11 @@ public void syncFromS3(String bucketName) {
 }
 ```
 
-### 3. Automatisation des flux de travail d’entreprise
+### 2. Intégration de stockage cloud
 
-**Scénario :** Acheminer les documents à travers différents pipelines selon le type.
+**Scenario:** Syncing documents from AWS S3 or Google Drive and processing only supported formats.
 
-**Exemple :** Les PDF vont vers le workflow de signature, les tableurs vers l’extraction de données, les images vers l’OCR.
+**Why it’s useful:** Avoid downloading and attempting to process unsupported files, saving bandwidth and processing time.
 
 ```java
 public void routeDocument(String filePath) {
@@ -592,11 +584,11 @@ public void routeDocument(String filePath) {
 }
 ```
 
-### 4. Construction de sélecteurs de type de fichier
+### 3. Automatisation des flux de travail d'entreprise
 
-**Scénario :** Créer des composants UI avec prise en charge dynamique des formats.
+**Scenario:** Routing documents through different processing pipelines based on type.
 
-**Exemple d’intégration côté front‑end :**
+**Example:** PDFs go to signature workflow, spreadsheets to data extraction, images to OCR processing.
 
 ```java
 @RestController
@@ -613,7 +605,11 @@ public class FormatController {
 }
 ```
 
-Votre front‑end pourra alors configurer les composants de téléchargement :
+### 4. Création de sélecteurs de type de fichier
+
+**Scenario:** Creating UI components with dynamic format support.
+
+**Frontend integration example:**
 
 ```javascript
 // Frontend code (for context, not part of Java implementation)
@@ -624,49 +620,57 @@ fetch('/api/supported-formats')
     });
 ```
 
-## Questions fréquentes
-
-**Q : Comment mettre à jour la version de GroupDocs.Signature dans Maven ?**  
-R : Modifiez la balise `<version>` dans votre `pom.xml` avec la version souhaitée, puis lancez `mvn clean install`. Consultez toujours les [release notes](https://releases.groupdocs.com/signature/java/) pour les changements majeurs.
-
-**Q : GroupDocs.Signature peut‑il détecter les formats même si l’extension est incorrecte ?**  
-R : Oui. La bibliothèque effectue une validation basée sur le contenu, ainsi un fichier renommé de `.exe` en `.pdf` sera rejeté comme PDF non valide. `getSupportedFileTypes()` ne liste que les formats que la bibliothèque peut gérer ; vous devez tout de même tenter d’ouvrir le fichier pour vérifier son vrai type.
-
-**Q : Quelle est la différence entre l’essai gratuit et la licence temporaire ?**  
-R : L’essai gratuit donne un accès immédiat mais inclut des filigranes et certaines limites de fonctionnalité. La licence temporaire offre un accès complet pendant 30 jours sans filigranes, idéale pour des tests approfondis dans un environnement proche de la production.
-
-**Q : Comment gérer les formats non supportés dans mon application ?**  
-R : Retournez une erreur concise du type : “Format non supporté. Les extensions autorisées sont : .pdf, .docx, .xlsx, .png, .jpg.” Consignez l’incident pour la surveillance de sécurité et envisagez d’afficher une info‑bulle UI listant les types autorisés.
-
-**Q : GroupDocs.Signature fonctionne‑t‑il avec des fichiers chiffrés ou protégés par mot de passe ?**  
-R : Oui, mais vous devez fournir le mot de passe lors de la création de l’instance `Signature`. La détection de format elle‑même ne nécessite pas le mot de passe, tandis que tout traitement ultérieur (ex. : ajout de signature) en aura besoin.
-
-**Q : Existe‑t‑il une communauté ou un forum de support pour GroupDocs.Signature ?**  
-R : Absolument ! Visitez le [GroupDocs Forum](https://forum.groupdocs.com/c/signature/) pour des discussions communautaires, des exemples de code et des réponses directes de l’équipe GroupDocs.
-
-## Ressources
-
-**Documentation :**  
-- [GroupDocs.Signature for Java Documentation](https://docs.groupdocs.com/signature/java/) – Guides complets et tutoriels  
-- [API Reference](https://reference.groupdocs.com/signature/java/) – Documentation exhaustive des classes et méthodes  
-
-**Téléchargements et licences :**  
-- [Download Library](https://releases.groupdocs.com/signature/java/) – Dernières versions et historique  
-- [Purchase Licenses](https://purchase.groupdocs.com/buy) – Options de tarification et licences  
-- [Free Trial](https://releases.groupdocs.com/signature/java/) – Commencez à tester immédiatement  
-
-**Support et communauté :**  
-- [GroupDocs Forum](https://forum.groupdocs.com/c/signature/) – Discussions communautaires et assistance  
-
----
-
-**Dernière mise à jour :** 2026-08-19  
-**Testé avec :** GroupDocs.Signature 23.12 pour Java  
-**Auteur :** GroupDocs  
+Your frontend can then use this to configure file‑upload components:
 
 ```xml
 <version>24.1</version>  <!-- Update to newer version -->
 ```
+
+## FAQ
+
+**Q: How do I update my GroupDocs.Signature library version in Maven?**  
+A: Change the `<version>` tag in your `pom.xml` to the desired version, then run `mvn clean install`. Always review the [release notes](https://releases.groupdocs.com/signature/java/) for breaking changes.
+
+**Q: Can GroupDocs.Signature detect file formats even if the extension is wrong?**  
+A: Yes. The library performs content‑based validation, so a file renamed from `.exe` to `.pdf` will be rejected as not a valid PDF during processing. `getSupportedFileTypes()` only lists formats the library can handle; you still need to attempt opening the file to verify its true type.
+
+**Q: What’s the difference between a free trial and temporary license?**  
+A: The free trial gives immediate access but includes evaluation watermarks and some feature limits. A temporary license provides full feature access for 30 days without watermarks, ideal for thorough testing in a production‑like environment.
+
+**Q: How should I handle unsupported file formats in my application?**  
+A: Return a concise error like “Unsupported format. Supported extensions are: .pdf, .docx, .xlsx, .png, .jpg.” Log the incident for security monitoring and consider notifying the user with a UI tooltip that lists allowed types.
+
+**Q: Does GroupDocs.Signature work with encrypted or password‑protected files?**  
+A: Yes, but you must supply the password when creating the `Signature` instance. Format detection itself does not require the password, but any subsequent processing (e.g., adding a signature) will.
+
+**Q: Is there a community or support forum for GroupDocs.Signature?**  
+A: Absolutely! Visit the [GroupDocs Forum](https://forum.groupdocs.com/c/signature/) for community discussions, code examples, and direct answers from the GroupDocs team.
+
+**Q: How can I programmatically list only document‑type extensions (excluding images)?**  
+A: Iterate over the `FileType` collection and filter by `FileType.getCategory() == FileCategory.DOCUMENT`. This returns extensions like `.pdf`, `.docx`, `.xlsx` while skipping image types.
+
+**Q: What is the recommended way to refresh the cached format list after a library upgrade?**  
+A: Restart the JVM or re‑initialise the static cache variable. Since the list is immutable, a fresh application start guarantees the updated catalog.
+
+## Ressources
+
+**Documentation:**  
+- [GroupDocs.Signature for Java Documentation](https://docs.groupdocs.com/signature/java/) – Comprehensive guides and tutorials  
+- [API Reference](https://reference.groupdocs.com/signature/java/) – Complete API documentation with all classes and methods  
+
+**Downloads and licensing:**  
+- [Download Library](https://releases.groupdocs.com/signature/java/) – Latest releases and version history  
+- [Purchase Licenses](https://purchase.groupdocs.com/buy) – Pricing and licensing options  
+- [Free Trial](https://releases.groupdocs.com/signature/java/) – Start testing immediately  
+
+**Support and community:**  
+- [GroupDocs Forum](https://forum.groupdocs.com/c/signature/) – Community discussions and support  
+
+---
+
+**Last Updated:** 2026-12-21  
+**Tested With:** GroupDocs.Signature 23.12 for Java  
+**Author:** GroupDocs  
 
 ```java
 try {

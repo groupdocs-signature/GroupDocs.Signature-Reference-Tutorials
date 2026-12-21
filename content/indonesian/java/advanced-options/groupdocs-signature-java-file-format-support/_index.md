@@ -1,26 +1,28 @@
 ---
 categories:
 - Java Document Processing
-date: '2026-08-19'
-description: Tutorial Java check file extension yang menunjukkan cara mendeteksi file
-  format java, memvalidasi file type java, dan memverifikasi file content menggunakan
-  GroupDocs.Signature. Termasuk code snippets, troubleshooting tips, dan best practices.
+date: '2026-12-21'
+description: Pelajari cara memeriksa ekstensi file java dan memvalidasi format dokumen
+  menggunakan GroupDocs.Signature. Panduan langkah demi langkah ini menunjukkan cara
+  deteksi, validasi, serta tips praktik terbaik untuk penanganan file Java yang kuat.
+images:
+- /java/advanced-options/groupdocs-signature-java-file-format-support/og-image.png
 keywords:
-- java check file extension
+- check file extension java
+- validate file type java
 - detect file format java
-- java verify file content
-- how to validate file type java
 - java file format validation
-lastmod: '2026-08-19'
+- java document processing
+lastmod: '2026-12-21'
 linktitle: Panduan Deteksi Format File Java
-og_description: Tutorial Java check file extension yang menunjukkan cara mendeteksi
-  file format java, memvalidasi file type java, dan memverifikasi file content menggunakan
-  GroupDocs.Signature. Termasuk code snippets, troubleshooting tips, dan best practices.
+og_description: Periksa ekstensi file java dengan GroupDocs.Signature. Temukan cara
+  mendeteksi, memvalidasi, dan mengamankan tipe dokumen di Java—kode lengkap, jebakan,
+  dan tips kinerja.
 og_image_alt: Guide to detecting and validating file formats in Java using GroupDocs.Signature
-og_title: Java periksa ekstensi file – deteksi dan validasi tipe dokumen
+og_title: Periksa ekstensi file java – deteksi dan validasi tipe dokumen
 schemas:
 - author: GroupDocs
-  dateModified: '2026-08-19'
+  dateModified: '2026-12-21'
   description: Learn how to check file extension java and validate document formats
     using GroupDocs.Signature. Complete guide with code examples, troubleshooting
     tips, and best practices for document type checking.
@@ -57,55 +59,58 @@ tags:
 - document-management
 - format-detection
 - java check file extension
-title: Java periksa ekstensi file – deteksi dan validasi tipe dokumen
+title: Periksa ekstensi file java – deteksi dan validasi tipe dokumen
 type: docs
 url: /id/java/advanced-options/groupdocs-signature-java-file-format-support/
 weight: 1
 ---
 
-# java periksa ekstensi file – deteksi dan validasi tipe dokumen
+# Periksa ekstensi file java – deteksi dan validasi tipe dokumen
 
-Salah satu tugas paling umum adalah **java periksa ekstensi file** sebelum memproses sebuah dokumen.  
+Salah satu tugas paling umum adalah **memeriksa ekstensi file java** sebelum memproses sebuah dokumen.  
 
-Pernah mengunggah file hanya untuk melihat aplikasi Anda crash karena formatnya tidak sesuai? Anda tidak sendirian. Mendeteksi dan memvalidasi format file di Java sangat penting untuk membangun aplikasi pemrosesan dokumen yang kuat—tetapi hal ini lebih rumit daripada sekadar memeriksa ekstensi file (yang mudah dipalsukan atau tidak akurat).
+Pernah mengunggah file hanya untuk melihat aplikasi Anda crash karena tidak sesuai format yang diharapkan? Anda tidak sendirian. Mendeteksi dan memvalidasi format file di Java sangat penting untuk membangun aplikasi pemrosesan dokumen yang kuat—tetapi lebih rumit daripada memeriksa ekstensi file (yang dapat dengan mudah dipalsukan atau tidak tepat).
 
 Dalam panduan ini, Anda akan belajar cara mendeteksi format file secara andal di Java menggunakan GroupDocs.Signature, sebuah pustaka kuat yang melampaui pemeriksaan ekstensi sederhana. Baik Anda membangun sistem manajemen dokumen, memvalidasi unggahan pengguna, atau mengintegrasikan dengan layanan penyimpanan cloud, Anda akan menemukan teknik praktis untuk menangani berbagai tipe dokumen dengan percaya diri.
 
 **Apa yang akan Anda pelajari:**
-- Cara secara programatis mengambil format file yang didukung di Java
-- Kapan harus menggunakan deteksi berbasis pustaka vs. pendekatan bawaan Java
-- Jebakan umum saat memvalidasi tipe file (dan cara menghindarinya)
-- Skenario integrasi dunia nyata dan tips optimasi performa
-- Strategi pemecahan masalah untuk isu deteksi format
+- Cara secara programatis mengambil format file yang didukung di Java  
+- Kapan menggunakan deteksi berbasis pustaka vs. pendekatan bawaan Java  
+- Jebakan umum saat memvalidasi tipe file (dan cara menghindarinya)  
+- Skenario integrasi dunia nyata dan tips optimasi kinerja  
+- Strategi pemecahan masalah untuk isu deteksi format  
 
-Pada akhir panduan, Anda akan memiliki implementasi yang dapat langsung Anda gunakan dalam aplikasi Java Anda. Mari mulai dengan memastikan Anda memiliki semua yang diperlukan.
+Pada akhir panduan, Anda akan memiliki implementasi yang berfungsi yang dapat langsung Anda masukkan ke aplikasi Java Anda. Mari kita mulai dengan memastikan Anda memiliki semua yang diperlukan.
 
-## Jawaban cepat
-- **Apa cara tercepat untuk java periksa ekstensi file?** Gunakan `Signature.getSupportedFileTypes()` untuk mengambil daftar lengkap dan bandingkan ekstensi file dengan daftar tersebut.
-- **Apakah saya memerlukan lisensi untuk menggunakan GroupDocs.Signature?** Versi percobaan gratis cukup untuk pengembangan; lisensi permanen menghilangkan semua batas evaluasi.
-- **Bisakah saya memvalidasi unggahan tanpa membaca seluruh file?** Ya—GroupDocs.Signature memeriksa header file, yang jauh lebih murah daripada memuat seluruh dokumen.
-- **Berapa banyak format yang didukung oleh GroupDocs.Signature?** Lebih dari 50 format input dan output, termasuk PDF, DOCX, XLSX, PPTX, JPG, PNG, dan banyak lagi.
+## Jawaban Cepat
+- **Apa cara tercepat untuk memeriksa ekstensi file java?** Gunakan `Signature.getSupportedFileTypes()` untuk mengambil daftar lengkap dan membandingkan ekstensi file dengan daftar tersebut.  
+- **Apakah saya memerlukan lisensi untuk menggunakan GroupDocs.Signature?** Versi percobaan gratis cukup untuk pengembangan; lisensi permanen menghapus semua batas evaluasi.  
+- **Bisakah saya memvalidasi unggahan tanpa membaca seluruh file?** Ya—GroupDocs.Signature memeriksa header file, yang jauh lebih murah daripada memuat seluruh dokumen.  
+- **Berapa banyak format yang didukung oleh GroupDocs.Signature?** Lebih dari 50 format input dan output, termasuk PDF, DOCX, XLSX, PPTX, JPG, PNG, dan banyak lagi.  
 - **Apakah caching daftar format diperlukan?** Caching menghilangkan overhead refleksi berulang dan meningkatkan throughput untuk layanan dengan volume tinggi.
 
-## Apa itu java periksa ekstensi file?
-`java periksa ekstensi file` mengacu pada proses memastikan tipe sebenarnya dari sebuah file dengan memeriksa header dan metadata-nya, bukan hanya mengandalkan akhiran nama file. Hal ini memastikan file yang sengaja diubah namanya terdeteksi lebih awal, mencegah pelanggaran keamanan akibat ekstensi palsu, dan menjamin hanya tipe dokumen yang didukung yang diproses oleh aplikasi Anda.
+## Apa itu memeriksa ekstensi file java?
+**Check file extension java** berarti memverifikasi tipe sebenarnya dari sebuah file dengan memeriksa header biner dan metadata daripada mempercayai sufiks nama file saja. Pendekatan ini menghentikan file yang sengaja diubah namanya agar lolos, melindungi sistem Anda dari risiko keamanan, dan menjamin hanya tipe dokumen yang didukung yang masuk ke pipeline pemrosesan.
+
+## Mengapa menggunakan GroupDocs.Signature untuk deteksi format?
+GroupDocs.Signature mendukung **lebih dari 50** format input dan output — termasuk PDF, DOCX, XLSX, PPTX, PNG, dan JPG — dan dapat memproses dokumen ratusan halaman tanpa memuat seluruh file ke memori. Deteksi berbasis konten memvalidasi struktur file yang sebenarnya, menghilangkan false‑positive yang dihasilkan oleh pemeriksaan ekstensi semata.
 
 ## Prasyarat
 
-Sebelum menyelam ke deteksi format file, pastikan Anda memiliki hal-hal berikut:
+Sebelum menyelami deteksi format file, pastikan Anda memiliki hal-hal penting berikut siap:
 
-### Pustaka dan versi yang diperlukan
-- **GroupDocs.Signature Library**: Versi 23.12 atau lebih baru (kami akan menggunakan rilis stabil terbaru)
-- **Java Development Kit**: JDK 1.8 atau lebih tinggi (JDK 11+ direkomendasikan untuk performa lebih baik)
-- **Alat build**: Maven 3.x atau Gradle 6.x untuk manajemen dependensi
+### Perpustakaan dan versi yang diperlukan
+- **GroupDocs.Signature Library**: Versi 23.12 atau lebih baru (kami akan menggunakan rilis stabil terbaru)  
+- **Java Development Kit**: JDK 1.8 atau lebih tinggi (JDK 11+ direkomendasikan untuk kinerja lebih baik)  
+- **Alat build**: Maven 3.x atau Gradle 6.x untuk manajemen dependensi  
 
 ### Persyaratan penyiapan lingkungan
-Anda sebaiknya sudah nyaman dengan:
-- Konsep dasar pemrograman Java (kelas, loop, import)
+Anda sebaiknya nyaman dengan:
+- Konsep dasar pemrograman Java (kelas, loop, impor)
 - Menggunakan Maven atau Gradle untuk mengelola dependensi
-- Menjalankan aplikasi Java dari IDE atau command line
+- Menjalankan aplikasi Java dari IDE atau command line  
 
-**Tips cepat:** Jika Anda bekerja dengan dokumen besar atau berencana memproses file secara bersamaan, alokasikan memori heap yang cukup untuk JVM Anda (kami akan membahas optimasi nanti).
+**Tip cepat:** Jika Anda bekerja dengan dokumen besar atau berencana memproses file secara bersamaan, alokasikan memori heap yang cukup untuk JVM Anda (kami akan membahas optimasi nanti).
 
 ## Menyiapkan GroupDocs.Signature untuk Java
 
@@ -113,7 +118,7 @@ Mendapatkan GroupDocs.Signature ke dalam proyek Anda sangat mudah—pilih alat b
 
 ### Menggunakan Maven
 
-Tambahkan dependensi ini ke file `pom.xml` Anda:
+Add this dependency to your `pom.xml` file:
 
 ```xml
 <dependency>
@@ -127,32 +132,32 @@ Setelah menambahkan dependensi, jalankan `mvn clean install` untuk mengunduh pus
 
 ### Menggunakan Gradle
 
-Sertakan baris berikut di file `build.gradle` Anda:
+Include this line in your `build.gradle` file:
 
 ```gradle
 implementation 'com.groupdocs:groupdocs-signature:23.12'
 ```
 
-Lalu sinkronkan proyek Gradle Anda atau jalankan `gradle build`.
+Kemudian sinkronkan proyek Gradle Anda atau jalankan `gradle build`.
 
 ### Alternatif unduhan langsung
 
-Tidak menggunakan alat build? Anda dapat mengunduh JAR secara langsung dari [GroupDocs.Signature for Java releases](https://releases.groupdocs.com/signature/java/) dan menambahkannya ke classpath secara manual. (Meskipun Maven atau Gradle akan menghemat banyak kerja di kemudian hari.)
+Tidak menggunakan alat build? Anda dapat mengunduh JAR langsung dari [GroupDocs.Signature for Java releases](https://releases.groupdocs.com/signature/java/) dan menambahkannya ke classpath secara manual. (Meskipun Maven atau Gradle akan menghemat banyak masalah di kemudian hari.)
 
-### Langkah akuisisi lisensi
+### Langkah-langkah memperoleh lisensi
 
 GroupDocs.Signature menawarkan opsi lisensi yang fleksibel:
 
-- **Percobaan gratis**: Sempurna untuk pengujian—mulai segera tanpa [kartu kredit diperlukan](https://releases.groupdocs.com/signature/java/)
-- **Lisensi sementara**: Butuh lebih banyak waktu untuk evaluasi? Minta lisensi sementara 30 hari untuk akses tak terbatas
-- **Pembelian**: Setelah siap untuk produksi, dapatkan lisensi permanen dari [Halaman Pembelian GroupDocs](https://purchase.groupdocs.com/buy)
+- **Free trial**: Sempurna untuk pengujian—mulai segera dengan [tanpa kartu kredit diperlukan](https://releases.groupdocs.com/signature/java/)  
+- **Lisensi sementara**: Membutuhkan lebih banyak waktu untuk evaluasi? Minta lisensi sementara 30‑hari untuk akses tanpa batas  
+- **Pembelian**: Setelah Anda siap untuk produksi, dapatkan lisensi permanen dari [GroupDocs Purchase Page](https://purchase.groupdocs.com/buy)  
 
-**Tips pro:** Mulailah dengan percobaan gratis untuk menjelajahi semua fitur. Lisensi sementara menghilangkan watermark dan batasan jika Anda memerlukan waktu evaluasi yang lebih lama.
+**Pro tip:** Mulailah dengan percobaan gratis untuk menjelajahi semua fitur. Lisensi sementara menghilangkan watermark dan batasan jika Anda membutuhkan waktu evaluasi yang lebih lama.
 
 ## Apa itu kelas Signature?
-`Signature` adalah titik masuk utama untuk semua operasi di GroupDocs.Signature. Ia mengenkapsulasi pemuatan dokumen, penanganan format, dan pemrosesan tanda tangan. Kelas ini menyediakan metode untuk membuka dokumen, mengambil format yang didukung, serta menerapkan atau memverifikasi tanda tangan pada banyak tipe file.
+`Signature` adalah titik masuk utama pustaka GroupDocs.Signature. Ia mewakili satu dokumen dan menyediakan metode untuk memuat file, mendeteksi formatnya, serta menerapkan atau memverifikasi tanda tangan. Dengan mengenkapsulasi semua fungsi inti, ia menyederhanakan kerja dengan tipe file yang didukung dalam API yang konsisten.
 
-Berikut cara menginisialisasi GroupDocs.Signature dalam aplikasi Java Anda:
+Anda menginisialisasi GroupDocs.Signature dalam aplikasi Java Anda seperti ini:
 
 ```java
 import com.groupdocs.signature.Signature;
@@ -161,22 +166,20 @@ import com.groupdocs.signature.Signature;
 Signature signature = new Signature("sample.pdf");
 ```
 
-Ini membuat objek signature untuk dokumen yang ditentukan. Anda akan menggunakan pola ini saat bekerja dengan dokumen nyata, tetapi untuk mengambil format yang didukung, Anda tidak memerlukan file spesifik (akan kami tunjukkan pada bagian berikutnya).
+## Panduan Implementasi
 
-## Panduan implementasi
-
-Berikut bagian praktisnya. Kami akan membangun utilitas sederhana yang mengambil semua format file yang didukung—anggaplah ini sebagai “pemeriksa kompatibilitas” untuk pipeline pemrosesan dokumen Anda.
+Berikut bagian yang praktis. Kami akan membangun utilitas sederhana yang mengambil semua format file yang didukung—seperti membuat “pemeriksa kompatibilitas” untuk pipeline pemrosesan dokumen Anda.
 
 ### Mengapa ini penting
 
-Sebelum Anda menghabiskan waktu mengimplementasikan fitur pemrosesan dokumen, Anda perlu tahu tipe file apa yang didukung pustaka Anda. Implementasi ini memberi Anda informasi tersebut secara dinamis, yang berarti:
-- Tidak ada hard‑coding daftar ekstensi yang dapat menjadi usang
-- Validasi unggahan pengguna terhadap format yang didukung menjadi mudah
-- Referensi cepat untuk membangun filter tipe file di UI Anda
+Sebelum Anda menghabiskan waktu mengimplementasikan fitur pemrosesan dokumen, Anda perlu mengetahui tipe file apa yang didukung pustaka Anda. Implementasi ini memberi Anda informasi secara dinamis, yang berarti:
+- Tidak ada hard‑coding daftar ekstensi file yang menjadi usang  
+- Validasi unggahan pengguna terhadap format yang didukung menjadi mudah  
+- Referensi cepat untuk membangun filter tipe file di UI Anda  
 
 ### Implementasi langkah demi langkah
 
-**1. Impor kelas yang diperlukan**
+**1. Import necessary classes**
 
 `FileType` adalah gerbang ke deteksi format—ia berisi semua metadata tentang tipe dokumen yang didukung. Metode `Signature.getSupportedFileTypes()` mengembalikan koleksi objek `FileType` yang mewakili setiap format yang dapat ditangani pustaka.
 
@@ -185,7 +188,7 @@ import com.groupdocs.signature.domain.documentpreview.FileType;
 import java.util.List;
 ```
 
-**2. Buat kelas pengambilan**
+**2. Create the retrieval class**
 
 Berikut implementasi lengkapnya:
 
@@ -205,7 +208,7 @@ public class GetSupportedFileFormats {
 
 **Apa yang terjadi di sini:**  
 - `Signature.getSupportedFileTypes()` menanyakan registri internal pustaka dan mengembalikan daftar lengkap format yang didukung sebagai objek `FileType`.  
-- Loop iterasi setiap format dan menampilkan ekstensi-nya (seperti `.pdf`, `.docx`, `.xlsx`).  
+- Loop iterasi setiap format dan menampilkan ekstensi (seperti `.pdf`, `.docx`, `.xlsx`).  
 - Setiap objek `FileType` juga berisi metadata tambahan yang dapat Anda akses (kami akan menjelajahnya di bawah).
 
 ### Lebih dari sekadar ekstensi dasar
@@ -222,31 +225,28 @@ for (FileType fileType : supportedFileTypes) {
 
 Ini berguna ketika Anda perlu menampilkan nama format yang ramah pengguna atau mengelompokkan format berdasarkan tipe (dokumen vs. spreadsheet vs. gambar).
 
-## Bagaimana cara java periksa ekstensi file?
-
-Muat nama file, ekstrak akhiran, dan bandingkan dengan daftar cache yang dikembalikan oleh `Signature.getSupportedFileTypes()`. Pendekatan dua langkah ini menjamin Anda memeriksa terhadap katalog yang selalu up‑to‑date, bukan array yang di‑hard‑code. Ini juga mencegah ekstensi palsu karena GroupDocs.Signature memvalidasi header file sebelum pemrosesan lebih lanjut, memastikan konten benar-benar cocok dengan tipe yang diklaim.
+## Cara memeriksa ekstensi file java?
+Muat nama file, ekstrak sufiksnya, dan bandingkan dengan daftar cache yang dikembalikan oleh `Signature.getSupportedFileTypes()`. Pendekatan dua langkah ini menjamin Anda memeriksa terhadap katalog yang selalu terbaru, bukan array yang di‑hard‑code. Ini juga mencegah ekstensi yang dipalsukan karena GroupDocs.Signature memvalidasi header file sebelum pemrosesan lebih lanjut, memastikan konten benar‑benar cocok dengan tipe yang diklaim.
 
 ## Apa itu GroupDocs.Signature?
-GroupDocs.Signature adalah pustaka Java yang memungkinkan pengembang menambahkan, memverifikasi, dan mengelola tanda tangan digital pada lebih dari 50 format dokumen. Ia menyediakan API terpadu untuk PDF, Office, gambar, dan banyak tipe lainnya, menangani skenario validasi kompleks seperti file terenkripsi, dokumen dengan password, dan tanda tangan multi‑halaman. Pustaka ini juga menawarkan deteksi format berbasis konten, yang membantu mencegah pemrosesan file yang sengaja diubah namanya.
+GroupDocs.Signature adalah pustaka Java yang memungkinkan pengembang menambah, memverifikasi, dan mengelola tanda tangan digital pada lebih dari 50 format dokumen. Ia menyediakan API terpadu untuk PDF, Office, gambar, dan banyak tipe lainnya, menangani skenario validasi kompleks seperti file terenkripsi, dokumen yang dilindungi password, dan tanda tangan multi‑halaman. Pustaka ini juga menawarkan deteksi format berbasis konten, yang membantu mencegah pemrosesan file yang sengaja diubah namanya.
 
 ## Mengapa menggunakan deteksi berbasis pustaka alih-alih metode bawaan Java?
 
-Deteksi berbasis pustaka memeriksa header file dan struktur internalnya, memastikan konten benar-benar cocok dengan format yang diklaim. Metode bawaan seperti `Files.probeContentType` atau pemeriksaan akhiran string dapat dipalsukan dengan mengubah nama file berbahaya menjadi `.pdf`. GroupDocs.Signature menghilangkan risiko ini dengan melakukan analisis konten mendalam sebelum pemrosesan lebih lanjut, memberikan jaminan keamanan yang lebih tinggi untuk aplikasi Anda.
+Deteksi berbasis pustaka memeriksa header file sebenarnya dan struktur internal, memastikan konten benar‑benar cocok dengan format yang diklaim. Metode bawaan seperti `Files.probeContentType` atau pemeriksaan sufiks string dapat dipalsukan dengan mengubah nama file berbahaya menjadi `.pdf`. GroupDocs.Signature menghilangkan risiko ini dengan melakukan analisis konten mendalam sebelum pemrosesan lebih lanjut, memberikan jaminan keamanan yang lebih tinggi untuk aplikasi Anda.
 
-## Kapan saya harus cache format file yang didukung?
+## Kapan saya harus melakukan cache daftar format file yang didukung?
 
-Cache daftar format saat aplikasi mulai atau pertama kali Anda membutuhkannya, dan gunakan koleksi tak berubah selama masa hidup JVM. Caching sangat menguntungkan pada layanan web dengan throughput tinggi di mana setiap permintaan dapat memicu inisialisasi pustaka yang berat, menambah milidetik latensi per panggilan. Dengan menyimpan daftar sekali, Anda mengurangi beban CPU dan meningkatkan waktu respons secara keseluruhan.
+Cache daftar format saat aplikasi mulai atau pertama kali dibutuhkan, dan gunakan koleksi immutable selama masa hidup JVM. Caching sangat menguntungkan pada layanan web dengan throughput tinggi di mana setiap permintaan dapat memicu inisialisasi pustaka yang berat, menambah milidetik latensi per panggilan. Dengan menyimpan daftar sekali, Anda mengurangi beban CPU dan meningkatkan waktu respons secara keseluruhan.
 
-## Bagaimana menangani format file yang tidak didukung di Java?
+## Cara menangani format file yang tidak didukung di Java?
 
 Deteksi format yang tidak didukung lebih awal, catat percobaan untuk keperluan audit, dan kembalikan pesan error yang jelas kepada pengguna yang mencantumkan ekstensi yang diizinkan. Pendekatan ini meningkatkan pengalaman pengguna dan mengurangi beban pemrosesan yang tidak perlu pada backend, sekaligus memberi tim keamanan visibilitas terhadap upaya penyalahgunaan potensial.
 
-## Kapan menggunakan pendekatan ini
-
-### Kasus penggunaan yang sempurna
+## Kasus penggunaan yang sempurna
 
 **1. Membuat validator unggahan dokumen**  
-Saat pengguna mengunggah file ke aplikasi Anda, Anda ingin memvalidasi format di sisi server (jangan pernah hanya mempercayai validasi sisi klien). Pendekatan ini memungkinkan Anda memeriksa terhadap daftar format yang komprehensif sebelum memproses.
+Saat pengguna mengunggah file ke aplikasi Anda, Anda ingin memvalidasi format di sisi server (jangan pernah mempercayai validasi sisi klien saja). Pendekatan ini memungkinkan Anda memeriksa terhadap daftar format yang komprehensif sebelum diproses.
 
 **2. Membuat filter tipe file dinamis**  
 Membangun pemilih file atau antarmuka unggahan? Hasilkan daftar format yang diizinkan secara dinamis alih‑alih mempertahankan array statis yang dapat tidak sinkron dengan kemampuan pustaka Anda.
@@ -255,27 +255,27 @@ Membangun pemilih file atau antarmuka unggahan? Hasilkan daftar format yang diiz
 Jika Anda memproses dokumen dari berbagai sumber (lampiran email, penyimpanan cloud, unggahan pengguna), Anda memerlukan deteksi format yang andal untuk mengarahkan file ke handler yang tepat.
 
 **4. Integrasi dengan layanan penyimpanan cloud**  
-Saat menyinkronkan dengan AWS S3, Google Drive, atau Azure Blob Storage, validasi kompatibilitas dokumen sebelum mengunduh dan memproses file—menghemat bandwidth dan waktu pemrosesan.
+Saat sinkronisasi dengan AWS S3, Google Drive, atau Azure Blob Storage, validasi kompatibilitas dokumen sebelum mengunduh dan memproses file—menghemat bandwidth dan waktu pemrosesan.
 
-### Kapan metode bawaan Java sudah cukup
+## Kapan bawaan Java mungkin sudah cukup
 
-Untuk skenario yang lebih sederhana, pendekatan bawaan Java mungkin memadai:
-- **Pemeriksaan ekstensi file saja**: `file.getName().endsWith(".pdf")`
-- **Deteksi tipe MIME**: `Files.probeContentType(path)`
-- **Validasi dasar**: Ketika Anda mengontrol sumber unggahan dan mempercayai ekstensi file
+Untuk skenario yang lebih sederhana, pendekatan bawaan Java mungkin cukup:
+- **Pemeriksaan ekstensi file saja**: `file.getName().endsWith(".pdf")`  
+- **Deteksi tipe MIME**: `Files.probeContentType(path)`  
+- **Validasi dasar**: Ketika Anda mengontrol sumber unggahan dan mempercayai ekstensi file  
 
 **Catatan penting:** Metode bawaan dapat dipalsukan. File yang diubah namanya dari `malicious.exe` menjadi `document.pdf` akan lolos pemeriksaan ekstensi tetapi gagal validasi yang tepat. GroupDocs.Signature melakukan inspeksi yang lebih dalam.
 
 ## Masalah umum dan pemecahan masalah
 
-### Masalah 1: Daftar kosong atau null yang dikembalikan
+### Masalah 1: Daftar kosong atau null dikembalikan
 
-**Gejala:** `Signature.getSupportedFileTypes()` mengembalikan daftar kosong atau null.
+**Gejala:** `Signature.getSupportedFileTypes()` mengembalikan daftar kosong atau null.  
 
 **Penyebab & solusi:**  
-- **Pustaka tidak terinisialisasi dengan benar** – pastikan dependensi Maven/Gradle Anda sudah ditambahkan dan disinkronkan.  
-- **Kompatibilitas versi** – pastikan Anda menggunakan versi 23.12 atau lebih baru (versi sebelumnya mungkin memiliki API yang berbeda).  
-- **Masalah classpath** – jika menggunakan file JAR manual, pastikan sudah ditambahkan ke classpath dengan benar.
+- **Pustaka tidak diinisialisasi dengan benar** – pastikan dependensi Maven/Gradle Anda sudah ditambahkan dan disinkronkan.  
+- **Kompatibilitas versi** – pastikan Anda menggunakan versi 23.12 atau lebih baru (versi sebelumnya mungkin memiliki API berbeda).  
+- **Masalah classpath** – jika menggunakan file JAR manual, pastikan sudah ditambahkan ke classpath dengan benar.  
 
 **Perbaikan cepat:**
 
@@ -287,14 +287,14 @@ if (formats == null || formats.isEmpty()) {
 }
 ```
 
-### Masalah 2: Format yang diharapkan tidak ada dalam daftar
+### Masalah 2: Format yang diharapkan tidak ada
 
-**Gejala:** Format yang Anda harapkan tidak muncul dalam daftar yang didukung.
+**Gejala:** Sebuah format yang Anda harapkan tidak muncul dalam daftar yang didukung.  
 
 **Alasan yang mungkin:**  
-- Anda menggunakan format khusus yang memerlukan plugin tambahan (beberapa format CAD atau medis memerlukan modul terpisah).  
+- Anda menggunakan format khusus yang memerlukan plugin tambahan (beberapa format CAD atau imaging medis memerlukan modul terpisah).  
 - Format tersebut ditambahkan pada versi yang lebih baru – periksa catatan rilis.  
-- Format tersebut didukung untuk pembacaan tetapi tidak untuk operasi tanda tangan (GroupDocs.Signature terutama untuk menambahkan tanda tangan; tidak semua operasi mendukung semua format secara setara).
+- Format didukung untuk pembacaan tetapi tidak untuk operasi tanda tangan (GroupDocs.Signature terutama untuk menambah tanda tangan; tidak semua operasi mendukung semua format secara setara).  
 
 **Pendekatan debugging:**
 
@@ -307,7 +307,7 @@ System.out.println("PDF supported: " + hasPDF);
 
 ### Masalah 3: Penurunan performa dengan daftar format yang besar
 
-**Gejala:** Memanggil `Signature.getSupportedFileTypes()` berulang kali memperlambat aplikasi Anda.
+**Gejala:** Memanggil `Signature.getSupportedFileTypes()` berulang kali memperlambat aplikasi Anda.  
 
 **Solusi:** Cache hasilnya! Daftar ini tidak berubah selama runtime:
 
@@ -326,12 +326,12 @@ public class FormatCache {
 
 ### Masalah 4: Batasan terkait lisensi
 
-**Gejala:** Mendapat peringatan evaluasi atau dukungan format terbatas.
+**Gejala:** Muncul peringatan evaluasi atau dukungan format terbatas.  
 
 **Solusi:**  
 - Terapkan lisensi Anda sebelum memanggil metode GroupDocs apa pun.  
-- Pastikan jalur file lisensi Anda benar.  
-- Periksa tanggal kedaluwarsa lisensi jika menggunakan lisensi berjangka waktu.
+- Verifikasi jalur file lisensi Anda benar.  
+- Periksa tanggal kedaluwarsa lisensi jika menggunakan lisensi berjangka waktu terbatas.  
 
 ```java
 try {
@@ -365,9 +365,9 @@ public boolean validateFileFormat(String filePath) {
 }
 ```
 
-### 2. Berikan umpan balik yang jelas kepada pengguna
+### 2. Berikan umpan balik pengguna yang jelas
 
-Saat menolak file, beri tahu pengguna secara tepat format apa yang **DI** dukung:
+Saat menolak file, beri tahu pengguna secara tepat format mana yang **DIIZINKAN**:
 
 ```java
 public String getSupportedFormatsMessage() {
@@ -382,7 +382,7 @@ public String getSupportedFormatsMessage() {
 
 ### 3. Jangan hanya mempercayai ekstensi file
 
-File yang diubah namanya dari `.exe` menjadi `.pdf` akan memiliki ekstensi `.pdf` tetapi tidak akan menjadi PDF yang valid. GroupDocs.Signature memvalidasi konten sebenarnya, bukan hanya ekstensi—tetapi Anda tetap sebaiknya menggabungkan pendekatan:
+File yang diubah namanya dari `.exe` ke `.pdf` akan memiliki ekstensi `.pdf` tetapi tidak akan menjadi PDF yang valid. GroupDocs.Signature memvalidasi konten sebenarnya, bukan hanya ekstensi – namun Anda tetap sebaiknya menggabungkan pendekatan:
 
 ```java
 // First check extension (fast)
@@ -422,10 +422,10 @@ public ValidationResult validateDocument(String path) {
 
 Saat memperbarui pustaka GroupDocs.Signature, periksa catatan rilis untuk:
 - Format baru yang didukung  
-- Dukungan format yang dihentikan  
+- Format yang tidak lagi didukung  
 - Perubahan perilaku dalam deteksi format  
 
-Pertimbangkan menambahkan tes unit yang memverifikasi format yang diharapkan tetap didukung:
+Pertimbangkan menambahkan tes unit yang memverifikasi format yang diharapkan masih didukung:
 
 ```java
 @Test
@@ -442,13 +442,13 @@ public void testEssentialFormatsSupported() {
 }
 ```
 
-## Pertimbangan performa
+## Pertimbangan kinerja
 
 Mengoptimalkan deteksi format file mungkin tampak sepele, tetapi penting ketika memproses ribuan dokumen atau menangani unggahan bersamaan.
 
 ### Manajemen memori
 
-**Strategi caching:** Seperti yang disebutkan sebelumnya, cache daftar format yang didukung:
+**Strategi caching:** Seperti disebutkan sebelumnya, cache daftar format yang didukung:
 
 ```java
 // Good: Load once, reuse many times
@@ -468,8 +468,8 @@ public boolean isSupported(String ext) {
 
 **Untuk skenario volume tinggi:**  
 - Gunakan cache yang thread‑safe untuk daftar format (contoh di atas sudah thread‑safe karena immutable).  
-- Pertimbangkan inisialisasi lazy jika aplikasi Anda tidak selalu membutuhkan deteksi format.  
-- Saat memproses dokumen, tutup objek `Signature` dengan cepat untuk membebaskan sumber daya.
+- Pertimbangkan inisialisasi lazy jika aplikasi Anda tidak selalu memerlukan deteksi format.  
+- Saat memproses dokumen, tutup objek `Signature` dengan cepat untuk membebaskan sumber daya.  
 
 ```java
 try (Signature signature = new Signature(filePath)) {
@@ -493,24 +493,14 @@ files.parallelStream()
     });
 ```
 
-**Peringatan:** Jangan berlebihan dalam paralelisasi. Jika Anda terbatas pada I/O (membaca dari disk), terlalu banyak thread tidak akan membantu. Uji untuk menemukan jumlah thread optimal.
+**Catatan:** Jangan berlebihan dalam paralelisasi. Jika Anda I/O‑bound (membaca dari disk), thread berlebih tidak akan membantu. Uji untuk menemukan jumlah thread optimal.
 
-### Tips tuning JVM
+### Tips penyetelan JVM
 
-Untuk aplikasi yang berat dokumen:  
+Untuk aplikasi yang banyak memproses dokumen:  
 - Tingkatkan ukuran heap: `-Xmx2g` (sesuaikan dengan kebutuhan).  
 - Pantau garbage collection: Gunakan `-XX:+PrintGCDetails` untuk mengidentifikasi masalah.  
-- Pertimbangkan G1GC untuk waktu jeda yang lebih baik: `-XX:+UseG1GC`.
-
-## Aplikasi praktis dan integrasi
-
-Mari lihat skenario dunia nyata di mana deteksi format file menjadi esensial.
-
-### 1. Sistem manajemen dokumen
-
-**Skenario:** Pengguna mengunggah dokumen yang perlu diindeks, diproses, dan disimpan.
-
-**Pola implementasi:**
+- Pertimbangkan G1GC untuk waktu jeda yang lebih baik: `-XX:+UseG1GC`.  
 
 ```java
 public class DocumentUploadHandler {
@@ -534,11 +524,15 @@ public class DocumentUploadHandler {
 }
 ```
 
-### 2. Integrasi penyimpanan cloud
+## Aplikasi praktis dan integrasi
 
-**Skenario:** Menyinkronkan dokumen dari AWS S3 atau Google Drive dan memproses hanya format yang didukung.
+Mari lihat skenario dunia nyata di mana deteksi format file menjadi penting.
 
-**Mengapa berguna:** Menghindari mengunduh dan mencoba memproses file yang tidak didukung, menghemat bandwidth dan waktu pemrosesan.
+### 1. Sistem manajemen dokumen
+
+**Skenario:** Pengguna mengunggah dokumen yang perlu diindeks, diproses, dan disimpan.
+
+**Pola implementasi:**
 
 ```java
 public void syncFromS3(String bucketName) {
@@ -560,11 +554,11 @@ public void syncFromS3(String bucketName) {
 }
 ```
 
-### 3. Otomatisasi alur kerja perusahaan
+### 2. Integrasi penyimpanan cloud
 
-**Skenario:** Mengarahkan dokumen melalui pipeline pemrosesan yang berbeda berdasarkan tipe.
+**Skenario:** Menyinkronkan dokumen dari AWS S3 atau Google Drive dan memproses hanya format yang didukung.
 
-**Contoh:** PDF masuk ke alur kerja tanda tangan, spreadsheet ke ekstraksi data, gambar ke OCR.
+**Mengapa berguna:** Menghindari mengunduh dan mencoba memproses file yang tidak didukung, menghemat bandwidth dan waktu pemrosesan.
 
 ```java
 public void routeDocument(String filePath) {
@@ -591,11 +585,11 @@ public void routeDocument(String filePath) {
 }
 ```
 
-### 4. Membuat pemilih tipe file
+### 3. Otomatisasi alur kerja perusahaan
 
-**Skenario:** Membuat komponen UI dengan dukungan format dinamis.
+**Skenario:** Mengarahkan dokumen melalui pipeline pemrosesan berbeda berdasarkan tipe.
 
-**Contoh integrasi frontend:**
+**Contoh:** PDF masuk ke alur tanda tangan, spreadsheet ke ekstraksi data, gambar ke OCR.
 
 ```java
 @RestController
@@ -612,7 +606,11 @@ public class FormatController {
 }
 ```
 
-Frontend Anda kemudian dapat menggunakan ini untuk mengkonfigurasi komponen unggahan file:
+### 4. Membuat pemilih tipe file
+
+**Skenario:** Membuat komponen UI dengan dukungan format dinamis.
+
+**Contoh integrasi frontend:**
 
 ```javascript
 // Frontend code (for context, not part of Java implementation)
@@ -623,25 +621,37 @@ fetch('/api/supported-formats')
     });
 ```
 
+Frontend Anda kemudian dapat menggunakan ini untuk mengonfigurasi komponen unggah file:
+
+```xml
+<version>24.1</version>  <!-- Update to newer version -->
+```
+
 ## Pertanyaan yang sering diajukan
 
-**T: Bagaimana cara memperbarui versi pustaka GroupDocs.Signature di Maven?**  
-J: Ubah tag `<version>` di `pom.xml` ke versi yang diinginkan, lalu jalankan `mvn clean install`. Selalu tinjau [catatan rilis](https://releases.groupdocs.com/signature/java/) untuk perubahan yang dapat memengaruhi.
+**Q: Bagaimana cara memperbarui versi pustaka GroupDocs.Signature di Maven?**  
+A: Ubah tag `<version>` di `pom.xml` ke versi yang diinginkan, lalu jalankan `mvn clean install`. Selalu tinjau [catatan rilis](https://releases.groupdocs.com/signature/java/) untuk perubahan yang dapat memengaruhi.
 
-**T: Apakah GroupDocs.Signature dapat mendeteksi format file meskipun ekstensi salah?**  
-J: Ya. Pustaka melakukan validasi berbasis konten, sehingga file yang diubah namanya dari `.exe` menjadi `.pdf` akan ditolak sebagai PDF yang tidak valid selama pemrosesan. `getSupportedFileTypes()` hanya menampilkan format yang dapat ditangani pustaka; Anda tetap perlu mencoba membuka file untuk memverifikasi tipe sebenarnya.
+**Q: Bisakah GroupDocs.Signature mendeteksi format file meskipun ekstensi salah?**  
+A: Ya. Pustaka melakukan validasi berbasis konten, sehingga file yang diubah namanya dari `.exe` ke `.pdf` akan ditolak sebagai PDF yang tidak valid selama pemrosesan. `getSupportedFileTypes()` hanya mencantumkan format yang dapat ditangani pustaka; Anda tetap perlu mencoba membuka file untuk memverifikasi tipe sebenarnya.
 
-**T: Apa perbedaan antara percobaan gratis dan lisensi sementara?**  
-J: Percobaan gratis memberi akses segera namun menyertakan watermark evaluasi dan beberapa batas fitur. Lisensi sementara memberikan akses penuh selama 30 hari tanpa watermark, ideal untuk pengujian menyeluruh dalam lingkungan mirip produksi.
+**Q: Apa perbedaan antara free trial dan lisensi sementara?**  
+A: Free trial memberikan akses segera tetapi menyertakan watermark evaluasi dan beberapa batas fitur. Lisensi sementara memberikan akses penuh selama 30 hari tanpa watermark, ideal untuk pengujian menyeluruh dalam lingkungan mirip produksi.
 
-**T: Bagaimana saya harus menangani format file yang tidak didukung dalam aplikasi saya?**  
-J: Kembalikan error singkat seperti “Format tidak didukung. Ekstensi yang didukung: .pdf, .docx, .xlsx, .png, .jpg.” Catat insiden untuk pemantauan keamanan dan pertimbangkan menampilkan tooltip UI yang mencantumkan tipe yang diizinkan.
+**Q: Bagaimana saya harus menangani format file yang tidak didukung dalam aplikasi saya?**  
+A: Kembalikan error singkat seperti “Format tidak didukung. Ekstensi yang diizinkan: .pdf, .docx, .xlsx, .png, .jpg.” Catat insiden untuk pemantauan keamanan dan pertimbangkan menampilkan tooltip UI yang mencantumkan tipe yang diizinkan.
 
-**T: Apakah GroupDocs.Signature bekerja dengan file terenkripsi atau dilindungi password?**  
-J: Ya, tetapi Anda harus menyediakan password saat membuat instance `Signature`. Deteksi format sendiri tidak memerlukan password, namun pemrosesan selanjutnya (misalnya menambahkan tanda tangan) memerlukannya.
+**Q: Apakah GroupDocs.Signature bekerja dengan file terenkripsi atau dilindungi password?**  
+A: Ya, tetapi Anda harus menyediakan password saat membuat instance `Signature`. Deteksi format sendiri tidak memerlukan password, tetapi pemrosesan selanjutnya (misalnya menambah tanda tangan) memerlukannya.
 
-**T: Apakah ada komunitas atau forum dukungan untuk GroupDocs.Signature?**  
-J: Tentu! Kunjungi [GroupDocs Forum](https://forum.groupdocs.com/c/signature/) untuk diskusi komunitas, contoh kode, dan jawaban langsung dari tim GroupDocs.
+**Q: Apakah ada komunitas atau forum dukungan untuk GroupDocs.Signature?**  
+A: Tentu! Kunjungi [GroupDocs Forum](https://forum.groupdocs.com/c/signature/) untuk diskusi komunitas, contoh kode, dan jawaban langsung dari tim GroupDocs.
+
+**Q: Bagaimana cara secara programatis mencantumkan hanya ekstensi tipe dokumen (tidak termasuk gambar)?**  
+A: Iterasi koleksi `FileType` dan filter dengan `FileType.getCategory() == FileCategory.DOCUMENT`. Ini mengembalikan ekstensi seperti `.pdf`, `.docx`, `.xlsx` sementara melewatkan tipe gambar.
+
+**Q: Apa cara yang direkomendasikan untuk menyegarkan cache daftar format setelah upgrade pustaka?**  
+A: Restart JVM atau inisialisasi ulang variabel cache statis. Karena daftar bersifat immutable, memulai ulang aplikasi menjamin katalog yang diperbarui.
 
 ## Sumber daya
 
@@ -659,13 +669,9 @@ J: Tentu! Kunjungi [GroupDocs Forum](https://forum.groupdocs.com/c/signature/) u
 
 ---
 
-**Terakhir diperbarui:** 2026-08-19  
-**Diuji dengan:** GroupDocs.Signature 23.12 untuk Java  
-**Penulis:** GroupDocs  
-
-```xml
-<version>24.1</version>  <!-- Update to newer version -->
-```
+**Last Updated:** 2026-12-21  
+**Tested With:** GroupDocs.Signature 23.12 for Java  
+**Author:** GroupDocs  
 
 ```java
 try {
